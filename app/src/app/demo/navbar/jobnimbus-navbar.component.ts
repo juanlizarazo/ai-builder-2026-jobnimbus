@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         </div>
 
         <!-- Hamburger — hidden on mobile -->
-        <button type="button" class="hidden md:flex w-8 h-8 flex-shrink-0 items-center justify-center rounded transition-colors" style="color: rgba(255,255,255,0.75);">
+        <button type="button" class="hidden md:flex w-8 h-8 flex-shrink-0 items-center justify-center rounded transition-colors cursor-default" style="color: rgba(255,255,255,0.75);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
           </svg>
@@ -31,7 +31,7 @@ import { CommonModule } from '@angular/common';
           @for (item of navItems; track item.label) {
             <button
               type="button"
-              class="px-3 text-[13px] font-bold whitespace-nowrap transition-colors rounded-md self-center"
+              class="px-3 text-[13px] font-bold whitespace-nowrap transition-colors rounded-md self-center cursor-default"
               style="margin-top: 1px; margin-bottom: 1px; padding-top: 7px; padding-bottom: 7px;"
               [style.color]="item.active ? '#fff' : 'rgba(255,255,255,0.9)'"
               [style.background]="item.active ? 'rgba(255,255,255,0.14)' : 'transparent'"
@@ -46,7 +46,7 @@ import { CommonModule } from '@angular/common';
         <div class="flex items-center gap-2 flex-shrink-0 ml-auto">
 
           <!-- Quick-add: white bg, blue icon -->
-          <button type="button" class="hidden md:flex w-7 h-7 rounded-md items-center justify-center transition-colors flex-shrink-0" style="background: #fff; color: #394667;">
+          <button type="button" class="hidden md:flex w-7 h-7 rounded-md items-center justify-center transition-colors flex-shrink-0 cursor-default" style="background: #fff; color: #394667;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <path d="M12 5v14M5 12h14"/>
             </svg>
@@ -61,7 +61,7 @@ import { CommonModule } from '@angular/common';
           </div>
 
           <!-- Notifications -->
-          <button type="button" class="relative w-7 h-7 flex items-center justify-center transition-colors flex-shrink-0" style="color: rgba(255,255,255,0.75);">
+          <button type="button" class="relative w-7 h-7 flex items-center justify-center transition-colors flex-shrink-0 cursor-default" style="color: rgba(255,255,255,0.75);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
             </svg>
@@ -69,12 +69,12 @@ import { CommonModule } from '@angular/common';
           </button>
 
           <!-- Help -->
-          <button type="button" class="hidden sm:flex w-7 h-7 items-center justify-center transition-colors flex-shrink-0 rounded-full text-[11px] font-bold" style="color: rgba(255,255,255,0.75); border: 1.5px solid rgba(255,255,255,0.3);">
+          <button type="button" class="hidden sm:flex w-7 h-7 items-center justify-center transition-colors flex-shrink-0 rounded-full text-[11px] font-bold cursor-default" style="color: rgba(255,255,255,0.75); border: 1.5px solid rgba(255,255,255,0.3);">
             ?
           </button>
 
           <!-- Avatar -->
-          <button type="button" class="flex items-center gap-1.5 pl-1 flex-shrink-0">
+          <button type="button" class="flex items-center gap-1.5 pl-1 flex-shrink-0 cursor-default">
             <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0" style="background: #FF6B35; color: #fff;">JL</div>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round" class="hidden sm:block">
               <polyline points="6 9 12 15 18 9"/>
