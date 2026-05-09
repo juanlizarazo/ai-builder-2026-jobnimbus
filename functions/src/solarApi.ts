@@ -1,53 +1,14 @@
-const QUALITIES = ['HIGH', 'MEDIUM', 'BASE'] as const;
+import {
+  ILatLng,
+  IBoundingBox,
+  IRoofSegment,
+  IRoofSummary,
+  ISolarRoofSegment,
+  ISolarInsights,
+} from './solarApi.interfaces';
+import { QUALITIES } from './solarApi.constants';
 
-export interface ILatLng {
-  latitude: number;
-  longitude: number;
-}
-
-export interface IBoundingBox {
-  sw: ILatLng;
-  ne: ILatLng;
-}
-
-export interface IRoofSegment {
-  areaSqft: number;
-  groundSqft: number;
-  pitchDeg: number;
-  azimuthDeg: number;
-  center: ILatLng;
-  boundingBox: IBoundingBox;
-}
-
-export interface IRoofSummary {
-  totalAreaSqft: number;
-  totalGroundSqft: number;
-  avgPitchDeg: number;
-  pitchRatio: string;
-  segments: IRoofSegment[];
-  qualityUsed: string;
-  confidence?: string;
-}
-
-interface ISolarSegmentStats {
-  areaMeters2: number;
-  groundAreaMeters2: number;
-}
-
-interface ISolarRoofSegment {
-  stats: ISolarSegmentStats;
-  pitchDegrees: number;
-  azimuthDegrees: number;
-  center: ILatLng;
-  boundingBox: IBoundingBox;
-}
-
-interface ISolarInsights {
-  solarPotential: {
-    roofSegmentStats: ISolarRoofSegment[];
-  };
-  _qualityUsed: string;
-}
+export { ILatLng, IBoundingBox, IRoofSegment, IRoofSummary };
 
 export async function getBuildingInsights(
   lat: number,
@@ -65,17 +26,17 @@ export async function getBuildingInsights(
       url.searchParams.set('experiments', 'EXPANDED_COVERAGE');
     }
 
-    const res = await fetch(url.toString());
+    const response = await fetch(url.toString());
 
-    if (res.ok) {
-      const data = await res.json() as Omit<ISolarInsights, '_qualityUsed'>;
+    if (response.ok) {
+      const data = await response.json() as Omit<ISolarInsights, '_qualityUsed'>;
 
       return { ...data, _qualityUsed: quality };
     }
 
-    if (res.status !== 404) {
-      const body = await res.text();
-      throw new Error(`Solar API error ${res.status}: ${body}`);
+    if (response.status !== 404) {
+      const body = await response.text();
+      throw new Error(`Solar API error ${response.status}: ${body}`);
     }
   }
 
@@ -84,12 +45,12 @@ export async function getBuildingInsights(
 
 export function summarize(insights: ISolarInsights): IRoofSummary {
   const segments = insights.solarPotential.roofSegmentStats;
-  const totalAreaM2 = segments.reduce((sum, segment) => sum + segment.stats.areaMeters2, 0);
-  const totalGroundM2 = segments.reduce((sum, segment) => sum + segment.stats.groundAreaMeters2, 0);
+  const totalAreaM2 = segments.reduce((sum: number, segment: ISolarRoofSegment) => sum + segment.stats.areaMeters2, 0);
+  const totalGroundM2 = segments.reduce((sum: number, segment: ISolarRoofSegment) => sum + segment.stats.groundAreaMeters2, 0);
   const totalAreaSqft = totalAreaM2 * 10.7639;
 
   const avgPitchDeg = segments.reduce(
-    (sum, segment) => sum + segment.pitchDegrees * segment.stats.areaMeters2, 0
+    (sum: number, segment: ISolarRoofSegment) => sum + segment.pitchDegrees * segment.stats.areaMeters2, 0
   ) / totalAreaM2;
 
   const pitchRatio = Math.tan(avgPitchDeg * Math.PI / 180) * 12;
@@ -99,7 +60,7 @@ export function summarize(insights: ISolarInsights): IRoofSummary {
     totalGroundSqft: Math.round(totalGroundM2 * 10.7639),
     avgPitchDeg: +avgPitchDeg.toFixed(1),
     pitchRatio: `${pitchRatio.toFixed(1)}:12`,
-    segments: segments.map(segment => ({
+    segments: segments.map((segment: ISolarRoofSegment) => ({
       areaSqft: Math.round(segment.stats.areaMeters2 * 10.7639),
       groundSqft: Math.round(segment.stats.groundAreaMeters2 * 10.7639),
       pitchDeg: +segment.pitchDegrees.toFixed(1),

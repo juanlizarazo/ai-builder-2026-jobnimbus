@@ -1,14 +1,10 @@
-import { IRoofSegment } from './solarApi';
+import { IRoofSegment } from './solarApi.interfaces';
+import { ILineItems } from './lineItems.interfaces';
 
-export interface ILineItems {
-  eaves: number;
-  rakes: number;
-  ridge: number;
-  valley: number;
-}
+export { ILineItems };
 
 function haversine(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 6371000;
+  const earthRadiusMeters = 6371000;
   const phi1 = lat1 * Math.PI / 180;
   const phi2 = lat2 * Math.PI / 180;
   const deltaPhi = (lat2 - lat1) * Math.PI / 180;
@@ -17,7 +13,7 @@ function haversine(lat1: number, lng1: number, lat2: number, lng2: number): numb
   const sinHalfDeltaLambda = Math.sin(deltaLambda / 2);
   const squaredChord = sinHalfDeltaPhi ** 2 + Math.cos(phi1) * Math.cos(phi2) * sinHalfDeltaLambda ** 2;
 
-  return 2 * R * Math.atan2(Math.sqrt(squaredChord), Math.sqrt(1 - squaredChord));
+  return 2 * earthRadiusMeters * Math.atan2(Math.sqrt(squaredChord), Math.sqrt(1 - squaredChord));
 }
 
 export function estimateLinearFeet(segments: IRoofSegment[]): ILineItems {
@@ -27,9 +23,9 @@ export function estimateLinearFeet(segments: IRoofSegment[]): ILineItems {
   let valleyFt = 0;
 
   for (const segment of segments) {
-    const bb = segment.boundingBox;
-    const widthM = haversine(bb.sw.latitude, bb.sw.longitude, bb.sw.latitude, bb.ne.longitude);
-    const heightM = haversine(bb.sw.latitude, bb.sw.longitude, bb.ne.latitude, bb.sw.longitude);
+    const boundingBox = segment.boundingBox;
+    const widthM = haversine(boundingBox.sw.latitude, boundingBox.sw.longitude, boundingBox.sw.latitude, boundingBox.ne.longitude);
+    const heightM = haversine(boundingBox.sw.latitude, boundingBox.sw.longitude, boundingBox.ne.latitude, boundingBox.sw.longitude);
     const widthFt = widthM * 3.28084;
     const heightFt = heightM * 3.28084;
     eavesFt += Math.max(widthFt, heightFt);

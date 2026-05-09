@@ -1,16 +1,7 @@
 import { Resend } from 'resend';
-import { IRoofSummary } from './solarApi';
-import { ILineItems } from './lineItems';
-import { IEstimate } from './estimate';
+import { ISendEstimateEmailParams } from './email.interfaces';
 
-interface ISendEstimateEmailParams {
-  to: string;
-  address: string;
-  summary: IRoofSummary;
-  lineItems: ILineItems;
-  estimate: IEstimate;
-  resendApiKey: string;
-}
+export { ISendEstimateEmailParams };
 
 export async function sendEstimateEmail({
   to,
@@ -22,8 +13,8 @@ export async function sendEstimateEmail({
 }: ISendEstimateEmailParams): Promise<{ id: string }> {
   const resend = new Resend(resendApiKey);
 
-  const formatCurrency = (amount: number) => `$${Number(amount).toLocaleString()}`;
-  const formatNum = (value: number) => Number(value).toLocaleString();
+  const formatCurrency = (amount: number): string => `$${Number(amount).toLocaleString()}`;
+  const formatNum = (value: number): string => Number(value).toLocaleString();
 
   const lineItemRows = estimate.lines.map(line => `
     <tr>

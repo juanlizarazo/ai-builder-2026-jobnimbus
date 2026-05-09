@@ -8,6 +8,7 @@ import { estimateLinearFeet } from './lineItems';
 import { buildEstimate } from './estimate';
 import { visionFallback } from './visionFallback';
 import { sendEstimateEmail } from './email';
+import { ISendEstimateEmailParams } from './email.interfaces';
 
 setGlobalOptions({ region: 'us-central1', maxInstances: 10, minInstances: 1 });
 
@@ -77,13 +78,7 @@ export const sendEstimate = onRequest(
   { cors: true, secrets: [resendApiKey] },
   async (req, res) => {
     try {
-      const { to, address, summary, lineItems, estimate } = req.body as {
-        to: string;
-        address: string;
-        summary: Parameters<typeof sendEstimateEmail>[0]['summary'];
-        lineItems: Parameters<typeof sendEstimateEmail>[0]['lineItems'];
-        estimate: Parameters<typeof sendEstimateEmail>[0]['estimate'];
-      };
+      const { to, address, summary, lineItems, estimate } = req.body as Omit<ISendEstimateEmailParams, 'resendApiKey'>;
 
       if (!to || !address) {
         res.status(400).json({ error: 'to and address required' });

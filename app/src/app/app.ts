@@ -25,6 +25,9 @@ export class App {
     }
   }
 
+  @ViewChild('emailSection')
+  private readonly _emailSectionRef?: ElementRef<HTMLElement>;
+
   public address = '';
   public emailTo = '';
   public mapError = false;
@@ -79,6 +82,13 @@ export class App {
         this.errorMessage.set(err.error?.error || 'Failed to measure roof. Please try again.');
       },
     });
+  }
+
+  public openEmail(): void {
+    this.showEmailInput.set(true);
+    setTimeout(() => {
+      this._emailSectionRef?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
   }
 
   public reset(): void {
