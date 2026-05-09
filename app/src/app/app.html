@@ -116,43 +116,38 @@
     <div class="animate-scale-in">
 
       <!-- Satellite Hero -->
-      <div class="relative w-full overflow-hidden bg-slate-900" style="height: 380px;">
-        <img
-          [src]="getStaticMapUrl()"
-          alt="Satellite view of roof"
-          class="w-full h-full object-cover"
-          (error)="mapError = true"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent pointer-events-none"></div>
+      <div class="relative w-full">
+        <div class="relative w-full overflow-hidden bg-slate-900" style="height: 380px;">
+          <img
+            [src]="getStaticMapUrl()"
+            alt="Satellite view of roof"
+            class="w-full h-full object-cover"
+            (error)="mapError = true"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent pointer-events-none"></div>
 
-        @if (!mapError) {
-          <div class="absolute bottom-4 left-4 flex flex-wrap gap-1.5">
-            @for (segment of result()!.summary.segments; track segment.azimuthDeg) {
-              <div
-                class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-white backdrop-blur-sm shadow-sm"
-                [style.background]="getSegmentColor(segment.azimuthDeg) + 'CC'"
-              >
-                {{ getDirection(segment.azimuthDeg) }} · {{ segment.areaSqft | number }} ft² · {{ segment.pitchDeg }}°
-              </div>
-            }
-          </div>
-        }
+          @if (!mapError) {
+            <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
+              @for (segment of result()!.summary.segments; track segment.azimuthDeg) {
+                <div
+                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-white backdrop-blur-sm shadow-sm"
+                  [style.background]="getSegmentColor(segment.azimuthDeg) + 'CC'"
+                >
+                  {{ getDirection(segment.azimuthDeg) }} · {{ segment.areaSqft | number }} ft² · {{ segment.pitchDeg }}°
+                </div>
+              }
+            </div>
+          }
 
-        <div class="absolute top-4 right-4 flex items-center gap-2">
-          <!-- Solar API imagery quality: HIGH = best aerial data, MEDIUM = good, BASE = minimal coverage -->
-          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-sm border text-[11px] font-semibold" [class]="getBadgeClass(result()!.summary.qualityUsed)">
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-            Solar API · {{ result()!.summary.qualityUsed }} imagery
+          <div class="absolute top-4 right-4 flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full text-[11px] text-white/80 bg-slate-900/50 backdrop-blur-sm border border-white/10 font-medium">
+              ⚡ {{ result()!.elapsed }}s
+            </span>
           </div>
-          <span class="px-3 py-1.5 rounded-full text-[11px] text-white/80 bg-slate-900/50 backdrop-blur-sm border border-white/10 font-medium">
-            ⚡ {{ result()!.elapsed }}s
-          </span>
         </div>
 
-        <!-- Floating stats bar -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10">
+        <!-- Floating stats bar — outside overflow-hidden so it isn't clipped -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-full flex justify-center px-4">
           <div class="flex items-stretch bg-white rounded-2xl shadow-[0_8px_32px_rgba(15,23,42,0.18)] border border-slate-100 overflow-hidden">
             <div class="px-8 py-5 text-center border-r border-slate-100">
               <div class="font-serif-display text-[2.2rem] leading-none text-[#2D6CDF]">{{ animatedSqft() | number }}</div>
