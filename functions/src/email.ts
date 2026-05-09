@@ -75,27 +75,7 @@ export async function sendEstimateEmail({
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
                   <td>
-                    <!-- JobNimbus logo: two overlapping squares + wordmark -->
-                    <table cellpadding="0" cellspacing="0" role="presentation">
-                      <tr>
-                        <td style="vertical-align:middle;width:26px;">
-                          <div style="position:relative;width:22px;height:22px;">
-                            <div style="position:absolute;top:0;left:0;width:14px;height:14px;background:#FF6B35;border-radius:3px;"></div>
-                            <div style="position:absolute;top:7px;left:7px;width:14px;height:14px;background:#6B8DD6;border-radius:3px;"></div>
-                          </div>
-                        </td>
-                        <td style="padding-left:8px;vertical-align:middle;">
-                          <span style="font-size:16px;font-weight:800;color:#FFFFFF;letter-spacing:-0.4px;">JobNimbus</span>
-                        </td>
-                        <td style="padding-left:14px;vertical-align:middle;">
-                          <span style="color:rgba(255,255,255,0.3);font-size:14px;">|</span>
-                        </td>
-                        <td style="padding-left:14px;vertical-align:middle;">
-                          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);">SkyQuote</span>
-                        </td>
-                      </tr>
-                    </table>
-                    <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);">
+                    <div style="">
                       <p style="margin:0 0 4px;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Roof Estimate</p>
                       <h1 style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.35;">${address}</h1>
                     </div>
@@ -320,21 +300,6 @@ export async function sendEstimateEmail({
           <!-- FOOTER -->
           <tr>
             <td style="background:#394667;border-radius:12px;padding:20px 24px;text-align:center;">
-              <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 auto 10px;">
-                <tr>
-                  <td style="vertical-align:middle;width:22px;">
-                    <div style="position:relative;width:20px;height:20px;">
-                      <div style="position:absolute;top:0;left:0;width:12px;height:12px;background:#FF6B35;border-radius:2px;"></div>
-                      <div style="position:absolute;top:6px;left:6px;width:12px;height:12px;background:#6B8DD6;border-radius:2px;"></div>
-                    </div>
-                  </td>
-                  <td style="padding-left:7px;vertical-align:middle;">
-                    <span style="font-size:13px;font-weight:800;color:#FFFFFF;letter-spacing:-0.3px;">JobNimbus</span>
-                    <span style="color:rgba(255,255,255,0.3);font-size:12px;margin:0 6px;">|</span>
-                    <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);">SkyQuote</span>
-                  </td>
-                </tr>
-              </table>
               <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.5);line-height:1.7;">
                 This is an automated estimate. Contact a licensed contractor for a binding quote.
               </p>
