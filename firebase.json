@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "/api/measure", "function": "measure" },
+      { "source": "/api/email", "function": "sendEstimate" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  },
+  "functions": [
+    { "source": "functions", "codebase": "default", "runtime": "nodejs20" }
+  ]
+}

@@ -1,0 +1,254 @@
+<div class="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 text-white">
+  <!-- Header -->
+  <header class="border-b border-white/5 px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-[#2D6CDF] flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9,22 9,12 15,12 15,22"/>
+          </svg>
+        </div>
+        <span class="font-semibold text-white">RoofMeasure</span>
+      </div>
+      <div class="text-xs text-zinc-500">Powered by Google Solar API</div>
+    </div>
+  </header>
+
+  <!-- Hero / Input -->
+  <section class="px-6 pt-20 pb-12 text-center" *ngIf="!result()">
+    <div class="max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2D6CDF]/10 border border-[#2D6CDF]/20 text-[#2D6CDF] text-xs font-medium mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#2D6CDF] animate-pulse"></span>
+        Instant · Accurate · Free
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+        Roof measurements in<br><span class="text-[#2D6CDF]">seconds, not days</span>
+      </h1>
+      <p class="text-zinc-400 text-lg mb-10">EagleView charges $25–60 and takes hours. We're instant and free.</p>
+
+      <!-- Address input -->
+      <div class="relative">
+        <div class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-2 flex gap-2">
+          <input
+            type="text"
+            [(ngModel)]="address"
+            (keydown.enter)="measure()"
+            placeholder="Enter a US residential address..."
+            class="flex-1 bg-transparent text-white placeholder:text-zinc-500 text-sm px-4 py-3 outline-none"
+            [disabled]="loading()"
+          />
+          <button
+            (click)="measure()"
+            [disabled]="loading() || !address.trim()"
+            class="bg-[#2D6CDF] hover:bg-[#2563eb] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors duration-150 flex items-center gap-2 whitespace-nowrap"
+          >
+            <span *ngIf="!loading()">Measure Roof</span>
+            <span *ngIf="loading()" class="flex items-center gap-2">
+              <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+              </svg>
+              Measuring...
+            </span>
+          </button>
+        </div>
+        <div *ngIf="error()" class="mt-3 text-red-400 text-sm">{{ error() }}</div>
+      </div>
+
+      <p class="mt-6 text-xs text-zinc-600">Try: 21106 Kenswick Meadows Ct, Humble, TX 77338</p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <div *ngIf="result()" class="px-4 py-6 max-w-6xl mx-auto">
+    <!-- Back button + address -->
+    <div class="flex items-center gap-4 mb-6">
+      <button (click)="reset()" class="text-zinc-400 hover:text-white text-sm flex items-center gap-1.5 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        New search
+      </button>
+      <div class="flex-1 truncate text-sm text-zinc-300">{{ result()!.address }}</div>
+      <div class="flex items-center gap-2 text-xs text-zinc-500">
+        <span class="px-2 py-0.5 rounded-full border" [class]="getBadgeClass(result()!.summary.qualityUsed)">{{ result()!.summary.qualityUsed }}</span>
+        <span>{{ result()!.elapsed }}s</span>
+      </div>
+    </div>
+
+    <!-- Key metrics bar -->
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <div class="bg-zinc-900/50 border border-white/5 rounded-xl p-4 text-center">
+        <div class="text-3xl font-bold text-[#2D6CDF] font-serif">{{ animatedSqft() | number }}</div>
+        <div class="text-xs text-zinc-500 mt-1 uppercase tracking-wide">Square Feet</div>
+      </div>
+      <div class="bg-zinc-900/50 border border-white/5 rounded-xl p-4 text-center">
+        <div class="text-3xl font-bold text-white font-serif">{{ result()!.summary.pitchRatio }}</div>
+        <div class="text-xs text-zinc-500 mt-1 uppercase tracking-wide">Avg Pitch</div>
+      </div>
+      <div class="bg-zinc-900/50 border border-white/5 rounded-xl p-4 text-center">
+        <div class="text-3xl font-bold text-emerald-400 font-serif">${{ animatedTotal() | number }}</div>
+        <div class="text-xs text-zinc-500 mt-1 uppercase tracking-wide">Est. Total</div>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-zinc-600 -mt-3 mb-6">
+      Measured in {{ result()!.elapsed }}s · EagleView: 4–24h · $25–60
+    </div>
+
+    <!-- Map + estimate panel grid -->
+    <div class="grid lg:grid-cols-2 gap-4">
+      <!-- Map panel -->
+      <div class="bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/5 flex items-center justify-between">
+          <span class="text-sm font-medium text-zinc-300">Satellite View</span>
+          <span class="text-xs text-zinc-500">{{ result()!.summary.segments.length }} segments detected</span>
+        </div>
+        <!-- Satellite image with segments overlay -->
+        <div class="relative" style="padding-bottom: 100%;">
+          <img
+            [src]="getStaticMapUrl()"
+            alt="Satellite view"
+            class="absolute inset-0 w-full h-full object-cover"
+            (error)="mapError = true"
+          />
+          <!-- Segment overlays as colored badges -->
+          <div class="absolute inset-0 flex flex-col justify-end p-3 gap-1.5" *ngIf="!mapError">
+            <div class="flex flex-wrap gap-1.5">
+              <div
+                *ngFor="let seg of result()!.summary.segments; let i = index"
+                class="px-2 py-0.5 rounded text-xs font-medium text-white"
+                [style.background]="getSegmentColor(seg.azimuthDeg)"
+                [style.opacity]="0.85"
+              >
+                {{ getDirection(seg.azimuthDeg) }} · {{ seg.areaSqft | number }} sqft · {{ seg.pitchDeg }}°
+              </div>
+            </div>
+          </div>
+          <div *ngIf="mapError" class="absolute inset-0 flex items-center justify-center text-zinc-500 text-sm">
+            Map unavailable — configure Maps API key
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimate panel -->
+      <div class="bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/5">
+          <span class="text-sm font-medium text-zinc-300">Estimate Breakdown</span>
+        </div>
+        <div class="p-4">
+          <!-- Line items table -->
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-xs text-zinc-500 uppercase tracking-wide border-b border-white/5">
+                <th class="pb-2 text-left font-medium">Item</th>
+                <th class="pb-2 text-right font-medium">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let line of result()!.estimate.lines; let i = index"
+                  class="border-b border-white/5 last:border-0"
+                  [style.animation-delay]="(i * 60) + 'ms'"
+                  style="animation: slideIn 0.3s ease-out both">
+                <td class="py-2.5 text-zinc-300">
+                  <div>{{ line.label }}</div>
+                  <div class="text-xs text-zinc-600">{{ line.qty }} {{ line.unit }} × ${{ line.rate }}</div>
+                </td>
+                <td class="py-2.5 text-right text-white font-medium">${{ line.total | number }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Totals -->
+          <div class="mt-4 pt-4 border-t border-white/10 space-y-1.5">
+            <div class="flex justify-between text-sm text-zinc-500">
+              <span>Subtotal</span><span>${{ result()!.estimate.subtotal | number }}</span>
+            </div>
+            <div class="flex justify-between text-sm text-zinc-500">
+              <span>Tax (7%)</span><span>${{ result()!.estimate.tax | number }}</span>
+            </div>
+            <div class="flex justify-between text-base font-bold mt-2 pt-2 border-t border-white/10">
+              <span>Total</span><span class="text-[#2D6CDF]">${{ result()!.estimate.total | number }}</span>
+            </div>
+          </div>
+
+          <!-- Linear footage -->
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <div class="text-xs text-zinc-500 uppercase tracking-wide mb-2">Linear Footage (estimated)</div>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="text-center" *ngFor="let item of getLinearItems()">
+                <div class="text-base font-bold text-zinc-300">{{ item.value }}</div>
+                <div class="text-xs text-zinc-600">{{ item.label }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email button -->
+          <div class="mt-4 pt-4 border-t border-white/5">
+            <div *ngIf="!showEmailInput()">
+              <button
+                (click)="showEmailInput.set(true)"
+                class="w-full py-2.5 rounded-xl bg-[#2D6CDF]/10 hover:bg-[#2D6CDF]/20 border border-[#2D6CDF]/20 text-[#2D6CDF] text-sm font-medium transition-colors"
+              >
+                Email Estimate
+              </button>
+            </div>
+            <div *ngIf="showEmailInput()" class="space-y-2">
+              <input
+                type="email"
+                [(ngModel)]="emailTo"
+                placeholder="contractor@example.com"
+                class="w-full bg-zinc-800 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none focus:border-[#2D6CDF]/50"
+              />
+              <div class="flex gap-2">
+                <button
+                  (click)="sendEmail()"
+                  [disabled]="sendingEmail() || !emailTo.trim()"
+                  class="flex-1 py-2 rounded-xl bg-[#2D6CDF] hover:bg-[#2563eb] disabled:opacity-40 text-white text-sm font-medium transition-colors"
+                >
+                  {{ sendingEmail() ? 'Sending...' : 'Send' }}
+                </button>
+                <button (click)="showEmailInput.set(false)" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-400 text-sm hover:text-white transition-colors">Cancel</button>
+              </div>
+              <div *ngIf="emailSent()" class="text-emerald-400 text-sm text-center">Estimate sent!</div>
+              <div *ngIf="emailError()" class="text-red-400 text-sm text-center">{{ emailError() }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segment table -->
+    <div class="mt-4 bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/5 text-sm font-medium text-zinc-300">Roof Segments</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-xs text-zinc-500 uppercase tracking-wide border-b border-white/5">
+              <th class="px-4 py-2 text-left font-medium">#</th>
+              <th class="px-4 py-2 text-right font-medium">Area (sqft)</th>
+              <th class="px-4 py-2 text-right font-medium">Pitch</th>
+              <th class="px-4 py-2 text-right font-medium">Direction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let seg of result()!.summary.segments; let i = index" class="border-b border-white/5 last:border-0">
+              <td class="px-4 py-2.5 text-zinc-500">{{ i + 1 }}</td>
+              <td class="px-4 py-2.5 text-right text-zinc-200">{{ seg.areaSqft | number }}</td>
+              <td class="px-4 py-2.5 text-right text-zinc-400">{{ seg.pitchDeg }}°</td>
+              <td class="px-4 py-2.5 text-right">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium text-white" [style.background]="getSegmentColor(seg.azimuthDeg)">
+                  {{ getDirection(seg.azimuthDeg) }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-xs text-zinc-700">
+    RoofMeasure · Powered by Google Solar API · JobNimbus AI Hackathon 2026
+  </footer>
+</div>
