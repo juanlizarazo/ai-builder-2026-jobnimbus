@@ -160,5 +160,5 @@ This is an automated estimate. Contact a licensed contractor for a binding quote
     subject: `Roof Estimate — ${address}`,
     html,
     text,
-  }) as Promise<{ id: string }>;
+  }) as unknown as Promise<{ id: string }>;
 }
