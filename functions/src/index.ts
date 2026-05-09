@@ -12,10 +12,11 @@ import { sendEstimateEmail } from './email';
 setGlobalOptions({ region: 'us-central1', maxInstances: 10, minInstances: 1 });
 
 const googleApiKey = defineSecret('GOOGLE_API_KEY');
+const anthropicApiKey = defineSecret('ANTHROPIC_API_KEY');
 const resendApiKey = defineSecret('RESEND_API_KEY');
 
 export const measure = onRequest(
-  { cors: true, secrets: [googleApiKey] },
+  { cors: true, secrets: [googleApiKey, anthropicApiKey] },
   async (req, res) => {
     const start = Date.now();
 
