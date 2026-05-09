@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://localhost:5001/ai-builder-2026-jobnimbus/us-central1",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/measure": "/measure",
+      "^/api/email": "/sendEstimate"
+    }
+  }
+}
