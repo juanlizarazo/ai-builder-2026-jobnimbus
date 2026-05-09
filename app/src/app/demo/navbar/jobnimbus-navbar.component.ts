@@ -31,9 +31,13 @@ import { CommonModule } from '@angular/common';
           @for (item of navItems; track item.label) {
             <button
               type="button"
-              class="h-full px-3 text-[13px] font-bold whitespace-nowrap transition-colors"
-              [style.color]="item.active ? '#fff' : 'rgba(255,255,255,0.65)'"
-              [style.border-bottom]="item.active ? '3px solid #FF6B35' : '3px solid transparent'"
+              class="px-3 text-[13px] font-bold whitespace-nowrap transition-colors rounded-md self-center"
+              style="margin-top: 1px; margin-bottom: 1px; padding-top: 7px; padding-bottom: 7px;"
+              [style.color]="item.active ? '#fff' : 'rgba(255,255,255,0.9)'"
+              [style.background]="item.active ? 'rgba(255,255,255,0.14)' : 'transparent'"
+              [style.backdrop-filter]="item.active ? 'blur(4px)' : 'none'"
+              [style.border]="item.active ? '1px solid rgba(255,255,255,0.22)' : '1px solid transparent'"
+              [style.box-shadow]="item.active ? 'inset 0 1px 0 rgba(255,255,255,0.2)' : 'none'"
             >{{ item.label }}</button>
           }
         </div>
