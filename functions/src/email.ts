@@ -64,7 +64,6 @@ export async function sendEstimateEmail({
   <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
   <title>Roof Estimate &mdash; ${address}</title>
   <style>
-    /* Gmail auto-detects addresses and wraps them in <a> tags — force white */
     a[x-apple-data-detectors] {
       color: inherit !important;
       text-decoration: inherit !important;
