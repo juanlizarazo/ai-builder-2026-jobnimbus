@@ -154,9 +154,13 @@
               <div class="font-serif-display text-[2.2rem] leading-none text-slate-800">{{ result!.summary.pitchRatio }}</div>
               <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Avg Pitch</div>
             </div>
-            <div class="px-8 py-5 text-center">
+            <div class="px-8 py-5 text-center border-r border-slate-100">
               <div class="font-serif-display text-[2.2rem] leading-none text-emerald-600">${{ animatedTotal | number }}</div>
               <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Est. Total</div>
+            </div>
+            <div class="px-8 py-5 text-center">
+              <div class="font-serif-display text-[2.2rem] leading-none text-violet-600">{{ getConfidenceScore() }}</div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Confidence</div>
             </div>
           </div>
         </div>

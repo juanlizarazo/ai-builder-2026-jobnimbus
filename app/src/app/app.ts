@@ -159,6 +159,24 @@ export class App {
     return 'W';
   }
 
+  public getConfidenceScore(): string {
+    const quality = this.result!.summary.qualityUsed;
+
+    if (quality === 'HIGH') {
+      return '95%';
+    }
+
+    if (quality === 'MEDIUM') {
+      return '80%';
+    }
+
+    if (quality === 'VISION_FALLBACK') {
+      return '60%';
+    }
+
+    return '65%';
+  }
+
   public getBadgeClass(quality: string): string {
     if (quality === 'HIGH') {
       return 'border-emerald-300 text-emerald-700 bg-emerald-50';
