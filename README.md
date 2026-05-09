@@ -2,7 +2,7 @@
 
 **Instant AI-powered roof measurement and estimating — JobNimbus AI Builder Day 2026**
 
-Built by Juan Lizarazo · Live at [ai-builder-2026-jobnimbus.web.app](https://ai-builder-2026-jobnimbus.web.app)
+Built by Juan Lizarazo · Live at [jobnimbus.juanlizarazo.com](https://jobnimbus.juanlizarazo.com)
 
 ---
 
@@ -13,7 +13,7 @@ Built by Juan Lizarazo · Live at [ai-builder-2026-jobnimbus.web.app](https://ai
 | Tool runs on all 5 test addresses without crashing | ✅ | All 5 return Solar API HIGH quality results |
 | Total sqft submitted for each via submission form | ✅ | See test results table below |
 | Public GitHub repo with README | ✅ | [github.com/juanlizarazo/ai-builder-2026-jobnimbus](https://github.com/juanlizarazo/ai-builder-2026-jobnimbus) |
-| Live demo URL on Firebase Hosting | ✅ | [ai-builder-2026-jobnimbus.web.app](https://ai-builder-2026-jobnimbus.web.app) |
+| Live demo URL on Firebase Hosting | ✅ | [jobnimbus.juanlizarazo.com](https://jobnimbus.juanlizarazo.com) |
 | README explains Solar API as primary measurement | ✅ | See "How It Works" section |
 | README explains fallback strategy | ✅ | Claude vision fallback documented |
 | README explains calibration approach | ✅ | Calibration table with 5 reference addresses |
