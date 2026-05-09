@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Startup State is an Angular 21+ (standalone components), Angular Material, SCSS application backed by Firebase Cloud Functions (TypeScript) and Firestore.
+SkyQuote is an Angular 21+ (standalone components), Tailwind CSS application backed by Firebase Cloud Functions (TypeScript) for instant AI-powered roof measurement and estimating.
 
 ---
 
