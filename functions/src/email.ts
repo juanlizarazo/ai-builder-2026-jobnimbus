@@ -1,10 +1,29 @@
-const { Resend } = require('resend');
+import { Resend } from 'resend';
+import { RoofSummary } from './solarApi';
+import { LineItems } from './lineItems';
+import { Estimate } from './estimate';
 
-async function sendEstimateEmail({ to, address, summary, lineItems, estimate, resendApiKey }) {
+interface SendEstimateEmailParams {
+  to: string;
+  address: string;
+  summary: RoofSummary;
+  lineItems: LineItems;
+  estimate: Estimate;
+  resendApiKey: string;
+}
+
+export async function sendEstimateEmail({
+  to,
+  address,
+  summary,
+  lineItems: _lineItems,
+  estimate,
+  resendApiKey,
+}: SendEstimateEmailParams): Promise<{ id: string }> {
   const resend = new Resend(resendApiKey);
 
-  const formatCurrency = (n) => `$${Number(n).toLocaleString()}`;
-  const formatNum = (n) => Number(n).toLocaleString();
+  const formatCurrency = (n: number) => `$${Number(n).toLocaleString()}`;
+  const formatNum = (n: number) => Number(n).toLocaleString();
 
   const lineItemRows = estimate.lines.map(line => `
     <tr>
@@ -141,7 +160,5 @@ This is an automated estimate. Contact a licensed contractor for a binding quote
     subject: `Roof Estimate — ${address}`,
     html,
     text,
-  });
+  }) as Promise<{ id: string }>;
 }
-
-module.exports = { sendEstimateEmail };

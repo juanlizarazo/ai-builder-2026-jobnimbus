@@ -1,3 +1,6 @@
+import { RoofSummary } from './solarApi';
+import { LineItems } from './lineItems';
+
 const RATES = {
   shingles_per_sq: 105,
   underlayment_per_sq: 25,
@@ -11,7 +14,22 @@ const RATES = {
   waste_factor: 1.12,
 };
 
-function pitchLaborMultiplier(pitchRatio) {
+export interface EstimateLine {
+  label: string;
+  qty: number;
+  unit: string;
+  rate: number;
+  total: number;
+}
+
+export interface Estimate {
+  lines: EstimateLine[];
+  subtotal: number;
+  tax: number;
+  total: number;
+}
+
+function pitchLaborMultiplier(pitchRatio: string): number {
   const n = parseFloat(pitchRatio);
   if (n <= 6) return 1.0;
   if (n <= 8) return 1.15;
@@ -19,11 +37,11 @@ function pitchLaborMultiplier(pitchRatio) {
   return 1.6;
 }
 
-function buildEstimate(summary, lineItems) {
+export function buildEstimate(summary: RoofSummary, lineItems: LineItems): Estimate {
   const sq = (summary.totalAreaSqft * RATES.waste_factor) / 100;
   const pitchMult = pitchLaborMultiplier(summary.pitchRatio);
 
-  const lines = [
+  const lines: EstimateLine[] = [
     { label: 'Tear-off existing roof', qty: sq, unit: 'sq', rate: RATES.tear_off_per_sq, total: sq * RATES.tear_off_per_sq },
     { label: 'Architectural shingles', qty: sq, unit: 'sq', rate: RATES.shingles_per_sq, total: sq * RATES.shingles_per_sq },
     { label: 'Synthetic underlayment', qty: sq, unit: 'sq', rate: RATES.underlayment_per_sq, total: sq * RATES.underlayment_per_sq },
@@ -50,5 +68,3 @@ function buildEstimate(summary, lineItems) {
     total: Math.round(total),
   };
 }
-
-module.exports = { buildEstimate };

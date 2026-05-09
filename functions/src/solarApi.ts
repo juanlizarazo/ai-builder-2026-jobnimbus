@@ -1,17 +1,70 @@
-const QUALITIES = ['HIGH', 'MEDIUM', 'BASE'];
+const QUALITIES = ['HIGH', 'MEDIUM', 'BASE'] as const;
 
-async function getBuildingInsights(lat, lng, apiKey) {
+export interface LatLng {
+  latitude: number;
+  longitude: number;
+}
+
+export interface BoundingBox {
+  sw: LatLng;
+  ne: LatLng;
+}
+
+export interface RoofSegment {
+  areaSqft: number;
+  groundSqft: number;
+  pitchDeg: number;
+  azimuthDeg: number;
+  center: LatLng;
+  boundingBox: BoundingBox;
+}
+
+export interface RoofSummary {
+  totalAreaSqft: number;
+  totalGroundSqft: number;
+  avgPitchDeg: number;
+  pitchRatio: string;
+  segments: RoofSegment[];
+  qualityUsed: string;
+  confidence?: string;
+}
+
+interface SolarSegmentStats {
+  areaMeters2: number;
+  groundAreaMeters2: number;
+}
+
+interface SolarRoofSegment {
+  stats: SolarSegmentStats;
+  pitchDegrees: number;
+  azimuthDegrees: number;
+  center: LatLng;
+  boundingBox: BoundingBox;
+}
+
+interface SolarInsights {
+  solarPotential: {
+    roofSegmentStats: SolarRoofSegment[];
+  };
+  _qualityUsed: string;
+}
+
+export async function getBuildingInsights(
+  lat: number,
+  lng: number,
+  apiKey: string
+): Promise<SolarInsights | null> {
   for (const quality of QUALITIES) {
     const url = new URL('https://solar.googleapis.com/v1/buildingInsights:findClosest');
-    url.searchParams.set('location.latitude', lat);
-    url.searchParams.set('location.longitude', lng);
+    url.searchParams.set('location.latitude', String(lat));
+    url.searchParams.set('location.longitude', String(lng));
     url.searchParams.set('requiredQuality', quality);
     url.searchParams.set('key', apiKey);
     if (quality === 'BASE') url.searchParams.set('experiments', 'EXPANDED_COVERAGE');
 
-    const res = await fetch(url);
+    const res = await fetch(url.toString());
     if (res.ok) {
-      const data = await res.json();
+      const data = await res.json() as Omit<SolarInsights, '_qualityUsed'>;
       return { ...data, _qualityUsed: quality };
     }
     if (res.status !== 404) {
@@ -22,7 +75,7 @@ async function getBuildingInsights(lat, lng, apiKey) {
   return null;
 }
 
-function summarize(insights) {
+export function summarize(insights: SolarInsights): RoofSummary {
   const segments = insights.solarPotential.roofSegmentStats;
   const totalAreaM2 = segments.reduce((sum, s) => sum + s.stats.areaMeters2, 0);
   const totalGroundM2 = segments.reduce((sum, s) => sum + s.stats.groundAreaMeters2, 0);
@@ -50,5 +103,3 @@ function summarize(insights) {
     qualityUsed: insights._qualityUsed,
   };
 }
-
-module.exports = { getBuildingInsights, summarize };

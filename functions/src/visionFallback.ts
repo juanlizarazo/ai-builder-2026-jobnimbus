@@ -1,6 +1,18 @@
-const Anthropic = require('@anthropic-ai/sdk');
+import Anthropic from '@anthropic-ai/sdk';
+import { RoofSummary } from './solarApi';
 
-async function visionFallback(lat, lng, googleApiKey, anthropicApiKey) {
+interface VisionParsed {
+  vertices: Array<[number, number]>;
+  pitchEstimate: string;
+  confidence: 'high' | 'medium' | 'low';
+}
+
+export async function visionFallback(
+  lat: number,
+  lng: number,
+  googleApiKey: string,
+  anthropicApiKey: string
+): Promise<RoofSummary> {
   // Build satellite tile URL
   const zoom = 20;
   const size = '640x640';
@@ -41,20 +53,23 @@ Respond with ONLY valid JSON in this exact format:
   "vertices": [[x1,y1],[x2,y2],...],
   "pitchEstimate": "6:12",
   "confidence": "high|medium|low"
-}`
-        }
-      ]
-    }]
+}`,
+        },
+      ],
+    }],
   });
 
-  let parsed;
+  let parsed: VisionParsed;
   try {
-    const text = response.content[0].text;
+    const block = response.content[0];
+    if (block.type !== 'text') throw new Error('Unexpected response type from Claude');
+    const text = block.text;
     // Extract JSON from response
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    parsed = JSON.parse(jsonMatch[0]);
+    if (!jsonMatch) throw new Error('No JSON found in Claude response');
+    parsed = JSON.parse(jsonMatch[0]) as VisionParsed;
   } catch (e) {
-    throw new Error(`Failed to parse Claude vision response: ${e.message}`);
+    throw new Error(`Failed to parse Claude vision response: ${(e as Error).message}`);
   }
 
   // Shoelace formula for polygon area in normalized coords
@@ -97,5 +112,3 @@ Respond with ONLY valid JSON in this exact format:
     confidence: parsed.confidence,
   };
 }
-
-module.exports = { visionFallback };
