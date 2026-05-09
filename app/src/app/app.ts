@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, NgZone, ViewChild } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -17,6 +17,7 @@ const MAPBOX_TOKEN = 'pk.eyJ1IjoianVhbi1saXphcmF6byIsImEiOiJjbW95MGhseXcwaHRrNTZ
 })
 export class App {
   private readonly _http = inject(HttpClient);
+  private readonly _zone = inject(NgZone);
 
   @ViewChild('addressInput')
   public set addressInputRef(elementRef: ElementRef<HTMLInputElement>) {
@@ -53,7 +54,9 @@ export class App {
       const place = autocomplete.getPlace();
 
       if (place?.formatted_address) {
-        this.address = place.formatted_address;
+        this._zone.run(() => {
+          this.address = place.formatted_address;
+        });
       }
     });
   }
@@ -218,8 +221,10 @@ export class App {
       const elapsed = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - elapsed, 3);
 
-      this.animatedSqft = Math.round(eased * targetSqft);
-      this.animatedTotal = Math.round(eased * targetTotal);
+      this._zone.run(() => {
+        this.animatedSqft = Math.round(eased * targetSqft);
+        this.animatedTotal = Math.round(eased * targetTotal);
+      });
 
       if (elapsed < 1) {
         requestAnimationFrame(tick);
