@@ -42,8 +42,11 @@ export class App {
   public readonly animatedSqft = signal(0);
   public readonly animatedTotal = signal(0);
 
-  private _initAutocomplete(inputElement: HTMLInputElement): void {
+  private _initAutocomplete(inputElement: HTMLInputElement, attempt = 0): void {
     if (typeof google === 'undefined') {
+      if (attempt < 50) {
+        setTimeout(() => this._initAutocomplete(inputElement, attempt + 1), 100);
+      }
       return;
     }
 
@@ -94,6 +97,7 @@ export class App {
 
   public reset(): void {
     this.result.set(null);
+    this.address = '';
     this.errorMessage.set('');
     this.showEmailInput.set(false);
     this.emailSent.set(false);
