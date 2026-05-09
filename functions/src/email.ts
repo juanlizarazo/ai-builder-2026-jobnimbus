@@ -51,8 +51,8 @@ export async function sendEstimateEmail({
   const lineItemRows = estimate.lines.map((line, i) => `
         <tr style="background:${i % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};">
           <td style="padding:10px 16px 10px 0;color:#374151;font-size:13px;font-weight:500;border-bottom:1px solid #F1F5F9;">${line.label}</td>
-          <td style="padding:10px 8px;text-align:right;color:#94A3B8;font-size:12px;border-bottom:1px solid #F1F5F9;white-space:nowrap;">${line.qty.toFixed(1)} ${line.unit}</td>
-          <td style="padding:10px 8px;text-align:right;color:#94A3B8;font-size:12px;border-bottom:1px solid #F1F5F9;white-space:nowrap;">${fmt(line.rate)}</td>
+          <td class="line-item-hide" style="padding:10px 8px;text-align:right;color:#94A3B8;font-size:12px;border-bottom:1px solid #F1F5F9;">${line.qty.toFixed(1)} ${line.unit}</td>
+          <td class="line-item-hide" style="padding:10px 8px;text-align:right;color:#94A3B8;font-size:12px;border-bottom:1px solid #F1F5F9;">${fmt(line.rate)}</td>
           <td style="padding:10px 0 10px 8px;text-align:right;color:#0F172A;font-size:13px;font-weight:700;border-bottom:1px solid #F1F5F9;white-space:nowrap;">${fmt(line.total)}</td>
         </tr>`).join('');
 
@@ -62,12 +62,35 @@ export async function sendEstimateEmail({
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Roof Estimate &mdash; ${address}</title>
+  <style>
+    @media only screen and (max-width: 480px) {
+      .stat-cell {
+        display: block !important;
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid #F1F5F9 !important;
+      }
+      .lf-cell {
+        display: block !important;
+        width: 50% !important;
+        float: left !important;
+        -webkit-box-sizing: border-box !important;
+        box-sizing: border-box !important;
+      }
+      .line-item-hide {
+        display: none !important;
+      }
+      .nowrap-cell {
+        white-space: normal !important;
+      }
+    }
+  </style>
 </head>
 <body style="margin:0;padding:0;background:#EEF2F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#EEF2F7;padding:32px 0;">
     <tr>
       <td align="center" style="padding:0 12px;">
-        <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
+        <table cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
 
           <!-- HEADER -->
           <tr>
@@ -93,19 +116,19 @@ export async function sendEstimateEmail({
             <td style="background:#FFFFFF;border-left:1px solid #E2E8F0;border-right:1px solid #E2E8F0;${geo ? '' : 'border-top:1px solid #E2E8F0;'}border-bottom:1px solid #E2E8F0;">
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
-                  <td width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
+                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
                     <div style="font-size:26px;font-weight:700;color:#394667;font-family:Georgia,serif;line-height:1;">${num(summary.totalAreaSqft)}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Sq Feet</div>
                   </td>
-                  <td width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
+                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
                     <div style="font-size:26px;font-weight:700;color:#1E293B;font-family:Georgia,serif;line-height:1;">${summary.pitchRatio}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Avg Pitch</div>
                   </td>
-                  <td width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
+                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
                     <div style="font-size:26px;font-weight:700;color:#059669;font-family:Georgia,serif;line-height:1;">${fmt(estimate.total)}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Est. Total</div>
                   </td>
-                  <td width="25%" style="padding:20px 12px;text-align:center;">
+                  <td class="stat-cell" width="25%" style="padding:20px 12px;text-align:center;">
                     <div style="font-size:26px;font-weight:700;color:${confidenceColor};font-family:Georgia,serif;line-height:1;">${confidenceLabel}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Confidence</div>
                   </td>
@@ -144,8 +167,8 @@ export async function sendEstimateEmail({
                       <thead>
                         <tr>
                           <th style="padding:0 0 10px;text-align:left;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Item</th>
-                          <th style="padding:0 8px 10px;text-align:right;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Qty</th>
-                          <th style="padding:0 8px 10px;text-align:right;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Rate</th>
+                          <th class="line-item-hide" style="padding:0 8px 10px;text-align:right;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Qty</th>
+                          <th class="line-item-hide" style="padding:0 8px 10px;text-align:right;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Rate</th>
                           <th style="padding:0 0 10px;text-align:right;font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;border-bottom:2px solid #E2E8F0;">Total</th>
                         </tr>
                       </thead>
@@ -197,25 +220,25 @@ export async function sendEstimateEmail({
                   <td style="padding:16px 24px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <tr>
-                        <td width="25%" style="padding:0 6px 0 0;">
+                        <td class="lf-cell" width="25%" style="padding:0 6px 0 0;">
                           <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
                             <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.eaves}</div>
                             <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Eaves</div>
                           </div>
                         </td>
-                        <td width="25%" style="padding:0 6px;">
+                        <td class="lf-cell" width="25%" style="padding:0 6px;">
                           <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
                             <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.rakes}</div>
                             <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Rakes</div>
                           </div>
                         </td>
-                        <td width="25%" style="padding:0 6px;">
+                        <td class="lf-cell" width="25%" style="padding:0 6px;">
                           <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
                             <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.ridge}</div>
                             <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Ridge</div>
                           </div>
                         </td>
-                        <td width="25%" style="padding:0 0 0 6px;">
+                        <td class="lf-cell" width="25%" style="padding:0 0 0 6px;">
                           <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
                             <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.valley}</div>
                             <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Valley</div>
