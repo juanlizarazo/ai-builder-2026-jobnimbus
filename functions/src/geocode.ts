@@ -1,16 +1,14 @@
-export interface IGeoResult {
-  lat: number;
-  lng: number;
-  formattedAddress: string;
-}
+import { IGeoResult } from './geocode.interfaces';
+
+export { IGeoResult };
 
 export async function geocode(address: string, apiKey: string): Promise<IGeoResult | null> {
   const url = new URL('https://maps.googleapis.com/maps/api/geocode/json');
   url.searchParams.set('address', address);
   url.searchParams.set('key', apiKey);
 
-  const res = await fetch(url.toString());
-  const data = await res.json() as {
+  const response = await fetch(url.toString());
+  const data = await response.json() as {
     status: string;
     results: Array<{
       geometry: { location: { lat: number; lng: number } };

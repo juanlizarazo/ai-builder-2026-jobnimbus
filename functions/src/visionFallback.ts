@@ -1,11 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { IRoofSummary } from './solarApi';
-
-interface IVisionParsed {
-  vertices: Array<[number, number]>;
-  pitchEstimate: string;
-  confidence: 'high' | 'medium' | 'low';
-}
+import { IRoofSummary } from './solarApi.interfaces';
+import { IVisionParsed } from './visionFallback.interfaces';
 
 export async function visionFallback(
   lat: number,
