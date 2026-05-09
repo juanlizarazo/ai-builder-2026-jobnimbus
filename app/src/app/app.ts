@@ -98,6 +98,7 @@ export class App {
     this.showEmailInput.set(false);
     this.emailSent.set(false);
     this.emailError.set('');
+    this.emailTo = '';
     this.animatedSqft.set(0);
     this.animatedTotal.set(0);
     this.mapError = false;
