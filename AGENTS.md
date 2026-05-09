@@ -60,7 +60,7 @@ Rules use the format `[CATEGORY-##]`. Categories:
 
 - `[ANG-01]` Use standalone components (no NgModules)
 - `[ANG-02]` Use new control flow syntax: `@if`, `@for`, `@switch` (not `*ngIf`, `*ngFor`)
-- `[ANG-03]` Do NOT use signals — use regular properties and observables
+- `[ANG-03]` Use signals for reactive state (`signal()`, `computed()`, `effect()`)
 - `[ANG-04]` Component files: `.component.ts`, `.component.html`, `.component.scss`
 - `[ANG-05]` Use `ScreenToolbarComponent` for page headers with back navigation
 - `[ANG-06]` Use `LoadingService` for global loading state (not local progress bars)

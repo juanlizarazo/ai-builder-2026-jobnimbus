@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, NgZone, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -17,7 +17,6 @@ const MAPBOX_TOKEN = 'pk.eyJ1IjoianVhbi1saXphcmF6byIsImEiOiJjbW95MGhseXcwaHRrNTZ
 })
 export class App {
   private readonly _http = inject(HttpClient);
-  private readonly _zone = inject(NgZone);
 
   @ViewChild('addressInput')
   public set addressInputRef(elementRef: ElementRef<HTMLInputElement>) {
@@ -29,15 +28,15 @@ export class App {
   public address = '';
   public emailTo = '';
   public mapError = false;
-  public loading = false;
-  public errorMessage = '';
-  public result: IMeasureResponse | null = null;
-  public showEmailInput = false;
-  public sendingEmail = false;
-  public emailSent = false;
-  public emailError = '';
-  public animatedSqft = 0;
-  public animatedTotal = 0;
+  public readonly loading = signal(false);
+  public readonly errorMessage = signal('');
+  public readonly result = signal<IMeasureResponse | null>(null);
+  public readonly showEmailInput = signal(false);
+  public readonly sendingEmail = signal(false);
+  public readonly emailSent = signal(false);
+  public readonly emailError = signal('');
+  public readonly animatedSqft = signal(0);
+  public readonly animatedTotal = signal(0);
 
   private _initAutocomplete(inputElement: HTMLInputElement): void {
     if (typeof google === 'undefined') {
@@ -54,56 +53,54 @@ export class App {
       const place = autocomplete.getPlace();
 
       if (place?.formatted_address) {
-        this._zone.run(() => {
-          this.address = place.formatted_address;
-        });
+        this.address = place.formatted_address;
       }
     });
   }
 
   public measure(): void {
-    if (!this.address.trim() || this.loading) {
+    if (!this.address.trim() || this.loading()) {
       return;
     }
 
-    this.loading = true;
-    this.errorMessage = '';
-    this.result = null;
+    this.loading.set(true);
+    this.errorMessage.set('');
+    this.result.set(null);
     this.mapError = false;
 
     this._http.post<IMeasureResponse>('/api/measure', { address: this.address }).subscribe({
       next: (response) => {
-        this.loading = false;
-        this.result = response;
+        this.loading.set(false);
+        this.result.set(response);
         this._animateCounters(response);
       },
       error: (err) => {
-        this.loading = false;
-        this.errorMessage = err.error?.error || 'Failed to measure roof. Please try again.';
+        this.loading.set(false);
+        this.errorMessage.set(err.error?.error || 'Failed to measure roof. Please try again.');
       },
     });
   }
 
   public reset(): void {
-    this.result = null;
-    this.errorMessage = '';
-    this.showEmailInput = false;
-    this.emailSent = false;
-    this.emailError = '';
-    this.animatedSqft = 0;
-    this.animatedTotal = 0;
+    this.result.set(null);
+    this.errorMessage.set('');
+    this.showEmailInput.set(false);
+    this.emailSent.set(false);
+    this.emailError.set('');
+    this.animatedSqft.set(0);
+    this.animatedTotal.set(0);
     this.mapError = false;
   }
 
   public sendEmail(): void {
-    if (!this.emailTo.trim() || this.sendingEmail) {
+    if (!this.emailTo.trim() || this.sendingEmail()) {
       return;
     }
 
-    const response = this.result!;
-    this.sendingEmail = true;
-    this.emailError = '';
-    this.emailSent = false;
+    const response = this.result()!;
+    this.sendingEmail.set(true);
+    this.emailError.set('');
+    this.emailSent.set(false);
 
     this._http.post('/api/email', {
       to: this.emailTo,
@@ -113,19 +110,19 @@ export class App {
       estimate: response.estimate,
     }).subscribe({
       next: () => {
-        this.sendingEmail = false;
-        this.emailSent = true;
-        this.showEmailInput = false;
+        this.sendingEmail.set(false);
+        this.emailSent.set(true);
+        this.showEmailInput.set(false);
       },
       error: (err) => {
-        this.sendingEmail = false;
-        this.emailError = err.error?.error || 'Failed to send email. Please try again.';
+        this.sendingEmail.set(false);
+        this.emailError.set(err.error?.error || 'Failed to send email. Please try again.');
       },
     });
   }
 
   public getStaticMapUrl(): string {
-    const { lat, lng } = this.result!.geo;
+    const { lat, lng } = this.result()!.geo;
 
     return `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/${lng},${lat},20,0/1280x640@2x?access_token=${MAPBOX_TOKEN}`;
   }
@@ -163,7 +160,7 @@ export class App {
   }
 
   public getConfidenceScore(): string {
-    const quality = this.result!.summary.qualityUsed;
+    const quality = this.result()!.summary.qualityUsed;
 
     if (quality === 'HIGH') {
       return '95%';
@@ -197,7 +194,7 @@ export class App {
   }
 
   public getLinearItems(): ILinearFootageItem[] {
-    const lineItems = this.result!.lineItems;
+    const lineItems = this.result()!.lineItems;
 
     return [
       { label: 'Eaves', value: lineItems.eaves },
@@ -221,10 +218,8 @@ export class App {
       const elapsed = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - elapsed, 3);
 
-      this._zone.run(() => {
-        this.animatedSqft = Math.round(eased * targetSqft);
-        this.animatedTotal = Math.round(eased * targetTotal);
-      });
+      this.animatedSqft.set(Math.round(eased * targetSqft));
+      this.animatedTotal.set(Math.round(eased * targetTotal));
 
       if (elapsed < 1) {
         requestAnimationFrame(tick);
