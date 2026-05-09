@@ -29,13 +29,13 @@ export async function sendEstimateEmail({
 
   const satelliteRow = geo ? `
         <tr>
-          <td style="padding:0;font-size:0;line-height:0;">
+          <td style="padding:0;font-size:0;line-height:0;text-align:center;">
             <img
               src="https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/${geo.lng},${geo.lat},19.5,0/600x240@2x?access_token=${MAPBOX_TOKEN}"
               width="600"
               height="240"
               alt="Satellite view"
-              style="display:block;width:100%;height:auto;border:none;max-width:600px;"
+              style="display:block;margin:0 auto;width:100%;height:auto;border:none;max-width:600px;"
             />
           </td>
         </tr>` : '';
@@ -64,6 +64,14 @@ export async function sendEstimateEmail({
   <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
   <title>Roof Estimate &mdash; ${address}</title>
   <style>
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: inherit !important;
+    }
+    .header-h1 a {
+      color: #ffffff !important;
+      text-decoration: none !important;
+    }
     @media only screen and (max-width: 620px) {
       .email-container {
         width: 100% !important;
