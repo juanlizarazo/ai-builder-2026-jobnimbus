@@ -61,6 +61,7 @@ export async function sendEstimateEmail({
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no">
   <title>Roof Estimate &mdash; ${address}</title>
   <style>
     @media only screen and (max-width: 620px) {
@@ -129,7 +130,7 @@ export async function sendEstimateEmail({
                   <td>
                     <div>
                       <p style="margin:0 0 4px;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Roof Estimate</p>
-                      <h1 class="header-h1" style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.35;">${address}</h1>
+                      <h1 class="header-h1" style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.35;"><span style="color:#FFFFFF;text-decoration:none;">${address}</span></h1>
                     </div>
                   </td>
                 </tr>
