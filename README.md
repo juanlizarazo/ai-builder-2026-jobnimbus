@@ -2,7 +2,9 @@
 
 **Instant AI-powered roof measurement and estimating — JobNimbus AI Builder Day 2026**
 
-Built by Juan Lizarazo · Live at [jobnimbus.juanlizarazo.com](https://jobnimbus.juanlizarazo.com)
+## 🔗 [jobnimbus.juanlizarazo.com](https://jobnimbus.juanlizarazo.com)
+
+**Built by Juan Lizarazo** — paste any US address, get roof square footage and a full estimate in under 3 seconds.
 
 ---
 
