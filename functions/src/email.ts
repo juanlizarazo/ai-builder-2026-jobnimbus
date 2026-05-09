@@ -176,7 +176,7 @@ export async function sendEstimateEmail({
 
                 <!-- Card header -->
                 <tr>
-                  <td style="padding:16px 24px;border-bottom:1px solid #F8FAFC;">
+                  <td class="card-header-td" style="padding:16px 24px;border-bottom:1px solid #F8FAFC;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <tr>
                         <td><span style="font-size:13px;font-weight:700;color:#334155;letter-spacing:-0.2px;">Estimate Breakdown</span></td>
@@ -191,7 +191,7 @@ export async function sendEstimateEmail({
 
                 <!-- Line items table -->
                 <tr>
-                  <td style="padding:8px 24px 0;">
+                  <td class="card-td" style="padding:8px 24px 0;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <thead>
                         <tr>
@@ -210,7 +210,7 @@ export async function sendEstimateEmail({
 
                 <!-- Totals -->
                 <tr>
-                  <td style="padding:0 24px 20px;">
+                  <td class="card-td" style="padding:0 24px 20px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:4px;border-top:2px solid #E2E8F0;">
                       <tr>
                         <td style="padding:10px 0 4px;font-size:13px;color:#64748B;">Subtotal</td>
@@ -240,13 +240,13 @@ export async function sendEstimateEmail({
             <td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
-                  <td style="padding:16px 24px 12px;border-bottom:1px solid #F8FAFC;">
+                  <td class="card-header-td" style="padding:16px 24px 12px;border-bottom:1px solid #F8FAFC;">
                     <span style="font-size:13px;font-weight:700;color:#334155;letter-spacing:-0.2px;">Linear Footage</span>
                     <span style="font-size:11px;color:#94A3B8;margin-left:8px;">(estimated)</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:16px 24px;">
+                  <td class="lf-td" style="padding:16px 24px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <tr>
                         <td class="lf-cell" width="25%" style="padding:0 6px 0 0;">
@@ -289,13 +289,13 @@ export async function sendEstimateEmail({
             <td style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;">
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
-                  <td style="padding:16px 24px 12px;border-bottom:1px solid #F8FAFC;">
+                  <td class="card-header-td" style="padding:16px 24px 12px;border-bottom:1px solid #F8FAFC;">
                     <span style="font-size:13px;font-weight:700;color:#334155;letter-spacing:-0.2px;">Roof Segments</span>
                     <span style="font-size:11px;color:#94A3B8;margin-left:8px;">${summary.segments.length} detected</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding:16px 24px;">
+                  <td class="segments-td" style="padding:16px 24px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <tr style="vertical-align:top;">
                         ${segmentChips}
@@ -351,7 +351,7 @@ export async function sendEstimateEmail({
 
           <!-- FOOTER -->
           <tr>
-            <td style="background:#394667;border-radius:12px;padding:20px 24px;text-align:center;">
+            <td class="footer-td" style="background:#394667;border-radius:12px;padding:20px 24px;text-align:center;">
               <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.5);line-height:1.7;">
                 This is an automated estimate. Contact a licensed contractor for a binding quote.
               </p>
