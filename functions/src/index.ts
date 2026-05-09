@@ -78,7 +78,7 @@ export const sendEstimate = onRequest(
   { cors: true, secrets: [resendApiKey] },
   async (req, res) => {
     try {
-      const { to, address, summary, lineItems, estimate } = req.body as Omit<ISendEstimateEmailParams, 'resendApiKey'>;
+      const { to, address, geo, summary, lineItems, estimate } = req.body as Omit<ISendEstimateEmailParams, 'resendApiKey'>;
 
       if (!to || !address) {
         res.status(400).json({ error: 'to and address required' });
@@ -87,7 +87,7 @@ export const sendEstimate = onRequest(
       }
 
       const rKey = process.env.RESEND_API_KEY as string;
-      const result = await sendEstimateEmail({ to, address, summary, lineItems, estimate, resendApiKey: rKey });
+      const result = await sendEstimateEmail({ to, address, geo, summary, lineItems, estimate, resendApiKey: rKey });
       res.json({ success: true, id: result.id });
     } catch (err) {
       logger.error('sendEstimate function error', { error: (err as Error).message });
