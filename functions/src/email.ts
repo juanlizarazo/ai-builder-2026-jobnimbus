@@ -140,26 +140,28 @@ export async function sendEstimateEmail({
           <!-- SATELLITE MAP -->
           ${satelliteRow}
 
-          <!-- STATS BAR -->
+          <!-- STATS BAR (2x2 grid — works in Gmail without CSS) -->
           <tr>
             <td style="background:#FFFFFF;border-left:1px solid #E2E8F0;border-right:1px solid #E2E8F0;${geo ? '' : 'border-top:1px solid #E2E8F0;'}border-bottom:1px solid #E2E8F0;">
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
-                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#394667;font-family:Georgia,serif;line-height:1;">${num(summary.totalAreaSqft)}</div>
-                    <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Sq Feet</div>
+                  <td width="50%" style="padding:22px 16px;border-right:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:#394667;font-family:Georgia,serif;line-height:1;">${num(summary.totalAreaSqft)}</div>
+                    <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:6px;font-weight:700;">Sq Feet</div>
                   </td>
-                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#1E293B;font-family:Georgia,serif;line-height:1;">${summary.pitchRatio}</div>
-                    <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Avg Pitch</div>
+                  <td width="50%" style="padding:22px 16px;border-bottom:1px solid #F1F5F9;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:#059669;font-family:Georgia,serif;line-height:1;">${fmt(estimate.total)}</div>
+                    <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:6px;font-weight:700;">Est. Total</div>
                   </td>
-                  <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#059669;font-family:Georgia,serif;line-height:1;">${fmt(estimate.total)}</div>
-                    <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Est. Total</div>
+                </tr>
+                <tr>
+                  <td width="50%" style="padding:22px 16px;border-right:1px solid #F1F5F9;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:#1E293B;font-family:Georgia,serif;line-height:1;">${summary.pitchRatio}</div>
+                    <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:6px;font-weight:700;">Avg Pitch</div>
                   </td>
-                  <td class="stat-cell" width="25%" style="padding:20px 12px;text-align:center;">
-                    <div class="stat-value" style="font-size:26px;font-weight:700;color:${confidenceColor};font-family:Georgia,serif;line-height:1;">${confidenceLabel}</div>
-                    <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Confidence</div>
+                  <td width="50%" style="padding:22px 16px;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:${confidenceColor};font-family:Georgia,serif;line-height:1;">${confidenceLabel}</div>
+                    <div style="font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:6px;font-weight:700;">Confidence</div>
                   </td>
                 </tr>
               </table>
@@ -246,31 +248,33 @@ export async function sendEstimateEmail({
                   </td>
                 </tr>
                 <tr>
-                  <td class="lf-td" style="padding:16px 24px;">
+                  <td class="lf-td" style="padding:16px 16px;">
                     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                       <tr>
-                        <td class="lf-cell" width="25%" style="padding:0 6px 0 0;">
-                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
-                            <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.eaves}</div>
-                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Eaves</div>
+                        <td width="50%" style="padding:0 4px 8px 0;">
+                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 10px;text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:#334155;line-height:1;">${lineItems.eaves}</div>
+                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;font-weight:700;">Eaves</div>
                           </div>
                         </td>
-                        <td class="lf-cell" width="25%" style="padding:0 6px;">
-                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
-                            <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.rakes}</div>
-                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Rakes</div>
+                        <td width="50%" style="padding:0 0 8px 4px;">
+                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 10px;text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:#334155;line-height:1;">${lineItems.rakes}</div>
+                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;font-weight:700;">Rakes</div>
                           </div>
                         </td>
-                        <td class="lf-cell" width="25%" style="padding:0 6px;">
-                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
-                            <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.ridge}</div>
-                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Ridge</div>
+                      </tr>
+                      <tr>
+                        <td width="50%" style="padding:0 4px 0 0;">
+                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 10px;text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:#334155;line-height:1;">${lineItems.ridge}</div>
+                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;font-weight:700;">Ridge</div>
                           </div>
                         </td>
-                        <td class="lf-cell" width="25%" style="padding:0 0 0 6px;">
-                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px 10px;text-align:center;">
-                            <div style="font-size:18px;font-weight:700;color:#334155;line-height:1;">${lineItems.valley}</div>
-                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;font-weight:700;">Valley</div>
+                        <td width="50%" style="padding:0 0 0 4px;">
+                          <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:16px 10px;text-align:center;">
+                            <div style="font-size:20px;font-weight:700;color:#334155;line-height:1;">${lineItems.valley}</div>
+                            <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.1em;margin-top:5px;font-weight:700;">Valley</div>
                           </div>
                         </td>
                       </tr>
@@ -351,9 +355,11 @@ export async function sendEstimateEmail({
 
           <!-- FOOTER -->
           <tr>
-            <td class="footer-td" style="background:#394667;border-radius:12px;padding:20px 24px;text-align:center;">
-              <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.5);line-height:1.7;">
-                This is an automated estimate. Contact a licensed contractor for a binding quote.
+            <td class="footer-td" style="background:#394667;border-radius:12px;padding:28px 24px;text-align:center;">
+              <p style="margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);">Powered by</p>
+              <p style="margin:0 0 16px;font-size:20px;font-weight:700;color:#FFFFFF;letter-spacing:-0.3px;">SkyQuote <span style="color:rgba(255,255,255,0.45);font-weight:400;">by</span> JobNimbus</p>
+              <p style="margin:0;font-size:11px;color:rgba(255,255,255,0.45);line-height:1.7;">
+                This is an automated estimate generated from aerial imagery.<br>Contact a licensed contractor for a binding quote.
               </p>
             </td>
           </tr>
