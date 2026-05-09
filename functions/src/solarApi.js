@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 const QUALITIES = ['HIGH', 'MEDIUM', 'BASE'];
 
 async function getBuildingInsights(lat, lng, apiKey) {

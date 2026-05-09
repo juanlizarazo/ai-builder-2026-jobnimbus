@@ -1,4 +1,3 @@
-const fetch = require('node-fetch');
 const Anthropic = require('@anthropic-ai/sdk');
 
 async function visionFallback(lat, lng, googleApiKey, anthropicApiKey) {
@@ -10,8 +9,8 @@ async function visionFallback(lat, lng, googleApiKey, anthropicApiKey) {
   // Fetch the satellite image
   const imgRes = await fetch(mapUrl);
   if (!imgRes.ok) throw new Error(`Static Maps error: ${imgRes.status}`);
-  const imgBuffer = await imgRes.buffer();
-  const base64Image = imgBuffer.toString('base64');
+  const imgBuffer = await imgRes.arrayBuffer();
+  const base64Image = Buffer.from(imgBuffer).toString('base64');
 
   // Meters per pixel at this zoom level and latitude
   const metersPerPixel = (156543.03392 * Math.cos(lat * Math.PI / 180)) / Math.pow(2, zoom);

@@ -1,5 +1,3 @@
-const fetch = require('node-fetch');
-
 async function geocode(address, apiKey) {
   const url = new URL('https://maps.googleapis.com/maps/api/geocode/json');
   url.searchParams.set('address', address);
