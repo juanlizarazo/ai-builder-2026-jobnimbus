@@ -159,22 +159,32 @@ export class App {
     return 'W';
   }
 
-  public getConfidenceScore(): string {
+  public getConfidenceLabel(): string {
     const quality = this.result()!.summary.qualityUsed;
 
     if (quality === 'HIGH') {
-      return '95%';
+      return 'High';
     }
 
     if (quality === 'MEDIUM') {
-      return '80%';
+      return 'Medium';
     }
 
-    if (quality === 'VISION_FALLBACK') {
-      return '60%';
+    return 'Low';
+  }
+
+  public getConfidenceColor(): string {
+    const quality = this.result()!.summary.qualityUsed;
+
+    if (quality === 'HIGH') {
+      return '#10b981';
     }
 
-    return '65%';
+    if (quality === 'MEDIUM') {
+      return '#f59e0b';
+    }
+
+    return '#8b5cf6';
   }
 
   public getBadgeClass(quality: string): string {
