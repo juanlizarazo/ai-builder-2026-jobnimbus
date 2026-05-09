@@ -1,5 +1,5 @@
-import { RoofSummary } from './solarApi';
-import { LineItems } from './lineItems';
+import { IRoofSummary } from './solarApi';
+import { ILineItems } from './lineItems';
 
 const RATES = {
   shingles_per_sq: 105,
@@ -14,7 +14,7 @@ const RATES = {
   waste_factor: 1.12,
 };
 
-export interface EstimateLine {
+export interface IEstimateLine {
   label: string;
   qty: number;
   unit: string;
@@ -22,26 +22,36 @@ export interface EstimateLine {
   total: number;
 }
 
-export interface Estimate {
-  lines: EstimateLine[];
+export interface IEstimate {
+  lines: IEstimateLine[];
   subtotal: number;
   tax: number;
   total: number;
 }
 
 function pitchLaborMultiplier(pitchRatio: string): number {
-  const n = parseFloat(pitchRatio);
-  if (n <= 6) return 1.0;
-  if (n <= 8) return 1.15;
-  if (n <= 10) return 1.35;
+  const pitchN = parseFloat(pitchRatio);
+
+  if (pitchN <= 6) {
+    return 1.0;
+  }
+
+  if (pitchN <= 8) {
+    return 1.15;
+  }
+
+  if (pitchN <= 10) {
+    return 1.35;
+  }
+
   return 1.6;
 }
 
-export function buildEstimate(summary: RoofSummary, lineItems: LineItems): Estimate {
+export function buildEstimate(summary: IRoofSummary, lineItems: ILineItems): IEstimate {
   const sq = (summary.totalAreaSqft * RATES.waste_factor) / 100;
   const pitchMult = pitchLaborMultiplier(summary.pitchRatio);
 
-  const lines: EstimateLine[] = [
+  const lines: IEstimateLine[] = [
     { label: 'Tear-off existing roof', qty: sq, unit: 'sq', rate: RATES.tear_off_per_sq, total: sq * RATES.tear_off_per_sq },
     { label: 'Architectural shingles', qty: sq, unit: 'sq', rate: RATES.shingles_per_sq, total: sq * RATES.shingles_per_sq },
     { label: 'Synthetic underlayment', qty: sq, unit: 'sq', rate: RATES.underlayment_per_sq, total: sq * RATES.underlayment_per_sq },
@@ -52,16 +62,16 @@ export function buildEstimate(summary: RoofSummary, lineItems: LineItems): Estim
     { label: 'Disposal & dump fees', qty: 1, unit: 'flat', rate: RATES.disposal_flat, total: RATES.disposal_flat },
   ];
 
-  const subtotal = lines.reduce((s, l) => s + l.total, 0);
+  const subtotal = lines.reduce((accumulator, line) => accumulator + line.total, 0);
   const tax = subtotal * 0.07;
   const total = subtotal + tax;
 
   return {
-    lines: lines.map(l => ({
-      ...l,
-      qty: +l.qty.toFixed(2),
-      rate: +l.rate.toFixed(2),
-      total: Math.round(l.total),
+    lines: lines.map(line => ({
+      ...line,
+      qty: +line.qty.toFixed(2),
+      rate: +line.rate.toFixed(2),
+      total: Math.round(line.total),
     })),
     subtotal: Math.round(subtotal),
     tax: Math.round(tax),

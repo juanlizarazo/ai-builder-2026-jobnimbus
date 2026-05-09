@@ -1,73 +1,10 @@
-import { Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ILinearFootageItem, IMeasureResponse } from './app.interfaces';
 
 declare const google: any;
-
-interface ISegment {
-  areaSqft: number;
-  groundSqft: number;
-  pitchDeg: number;
-  azimuthDeg: number;
-  center: { latitude: number; longitude: number };
-  boundingBox: {
-    sw: { latitude: number; longitude: number };
-    ne: { latitude: number; longitude: number };
-  };
-}
-
-interface ISummary {
-  totalAreaSqft: number;
-  totalGroundSqft: number;
-  avgPitchDeg: number;
-  pitchRatio: string;
-  qualityUsed: string;
-  segments: ISegment[];
-}
-
-interface ILineItem {
-  label: string;
-  qty: number;
-  unit: string;
-  rate: number;
-  total: number;
-}
-
-interface IEstimate {
-  lines: ILineItem[];
-  subtotal: number;
-  tax: number;
-  total: number;
-}
-
-interface ILineItems {
-  eaves: number;
-  rakes: number;
-  ridge: number;
-  valley: number;
-}
-
-interface IGeo {
-  lat: number;
-  lng: number;
-  formattedAddress: string;
-}
-
-interface IMeasureResponse {
-  address: string;
-  geo: IGeo;
-  summary: ISummary;
-  lineItems: ILineItems;
-  estimate: IEstimate;
-  elapsed: string;
-  fallback?: string;
-}
-
-interface ILinearFootageItem {
-  label: string;
-  value: number;
-}
 
 const MAPBOX_TOKEN = 'pk.eyJ1IjoianVhbi1saXphcmF6byIsImEiOiJjbW95MGhseXcwaHRrNTZwdWR2cWF4azdmIn0.6hPPJFNf9AY65QAbUs_5ow';
 
@@ -91,16 +28,15 @@ export class App {
   public address = '';
   public emailTo = '';
   public mapError = false;
-
-  public readonly loading = signal(false);
-  public readonly errorMessage = signal('');
-  public readonly result = signal<IMeasureResponse | null>(null);
-  public readonly showEmailInput = signal(false);
-  public readonly sendingEmail = signal(false);
-  public readonly emailSent = signal(false);
-  public readonly emailError = signal('');
-  public readonly animatedSqft = signal(0);
-  public readonly animatedTotal = signal(0);
+  public loading = false;
+  public errorMessage = '';
+  public result: IMeasureResponse | null = null;
+  public showEmailInput = false;
+  public sendingEmail = false;
+  public emailSent = false;
+  public emailError = '';
+  public animatedSqft = 0;
+  public animatedTotal = 0;
 
   private _initAutocomplete(inputElement: HTMLInputElement): void {
     if (typeof google === 'undefined') {
@@ -123,48 +59,48 @@ export class App {
   }
 
   public measure(): void {
-    if (!this.address.trim() || this.loading()) {
+    if (!this.address.trim() || this.loading) {
       return;
     }
 
-    this.loading.set(true);
-    this.errorMessage.set('');
-    this.result.set(null);
+    this.loading = true;
+    this.errorMessage = '';
+    this.result = null;
     this.mapError = false;
 
     this._http.post<IMeasureResponse>('/api/measure', { address: this.address }).subscribe({
       next: (response) => {
-        this.loading.set(false);
-        this.result.set(response);
+        this.loading = false;
+        this.result = response;
         this._animateCounters(response);
       },
       error: (err) => {
-        this.loading.set(false);
-        this.errorMessage.set(err.error?.error || 'Failed to measure roof. Please try again.');
+        this.loading = false;
+        this.errorMessage = err.error?.error || 'Failed to measure roof. Please try again.';
       },
     });
   }
 
   public reset(): void {
-    this.result.set(null);
-    this.errorMessage.set('');
-    this.showEmailInput.set(false);
-    this.emailSent.set(false);
-    this.emailError.set('');
-    this.animatedSqft.set(0);
-    this.animatedTotal.set(0);
+    this.result = null;
+    this.errorMessage = '';
+    this.showEmailInput = false;
+    this.emailSent = false;
+    this.emailError = '';
+    this.animatedSqft = 0;
+    this.animatedTotal = 0;
     this.mapError = false;
   }
 
   public sendEmail(): void {
-    if (!this.emailTo.trim() || this.sendingEmail()) {
+    if (!this.emailTo.trim() || this.sendingEmail) {
       return;
     }
 
-    const response = this.result()!;
-    this.sendingEmail.set(true);
-    this.emailError.set('');
-    this.emailSent.set(false);
+    const response = this.result!;
+    this.sendingEmail = true;
+    this.emailError = '';
+    this.emailSent = false;
 
     this._http.post('/api/email', {
       to: this.emailTo,
@@ -174,19 +110,19 @@ export class App {
       estimate: response.estimate,
     }).subscribe({
       next: () => {
-        this.sendingEmail.set(false);
-        this.emailSent.set(true);
-        this.showEmailInput.set(false);
+        this.sendingEmail = false;
+        this.emailSent = true;
+        this.showEmailInput = false;
       },
       error: (err) => {
-        this.sendingEmail.set(false);
-        this.emailError.set(err.error?.error || 'Failed to send email. Please try again.');
+        this.sendingEmail = false;
+        this.emailError = err.error?.error || 'Failed to send email. Please try again.';
       },
     });
   }
 
   public getStaticMapUrl(): string {
-    const { lat, lng } = this.result()!.geo;
+    const { lat, lng } = this.result!.geo;
 
     return `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/${lng},${lat},20,0/1280x640@2x?access_token=${MAPBOX_TOKEN}`;
   }
@@ -240,7 +176,7 @@ export class App {
   }
 
   public getLinearItems(): ILinearFootageItem[] {
-    const lineItems = this.result()!.lineItems;
+    const lineItems = this.result!.lineItems;
 
     return [
       { label: 'Eaves', value: lineItems.eaves },
@@ -264,8 +200,8 @@ export class App {
       const elapsed = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - elapsed, 3);
 
-      this.animatedSqft.set(Math.round(eased * targetSqft));
-      this.animatedTotal.set(Math.round(eased * targetTotal));
+      this.animatedSqft = Math.round(eased * targetSqft);
+      this.animatedTotal = Math.round(eased * targetTotal);
 
       if (elapsed < 1) {
         requestAnimationFrame(tick);

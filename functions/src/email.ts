@@ -1,14 +1,14 @@
 import { Resend } from 'resend';
-import { RoofSummary } from './solarApi';
-import { LineItems } from './lineItems';
-import { Estimate } from './estimate';
+import { IRoofSummary } from './solarApi';
+import { ILineItems } from './lineItems';
+import { IEstimate } from './estimate';
 
-interface SendEstimateEmailParams {
+interface ISendEstimateEmailParams {
   to: string;
   address: string;
-  summary: RoofSummary;
-  lineItems: LineItems;
-  estimate: Estimate;
+  summary: IRoofSummary;
+  lineItems: ILineItems;
+  estimate: IEstimate;
   resendApiKey: string;
 }
 
@@ -19,11 +19,11 @@ export async function sendEstimateEmail({
   lineItems: _lineItems,
   estimate,
   resendApiKey,
-}: SendEstimateEmailParams): Promise<{ id: string }> {
+}: ISendEstimateEmailParams): Promise<{ id: string }> {
   const resend = new Resend(resendApiKey);
 
-  const formatCurrency = (n: number) => `$${Number(n).toLocaleString()}`;
-  const formatNum = (n: number) => Number(n).toLocaleString();
+  const formatCurrency = (amount: number) => `$${Number(amount).toLocaleString()}`;
+  const formatNum = (value: number) => Number(value).toLocaleString();
 
   const lineItemRows = estimate.lines.map(line => `
     <tr>

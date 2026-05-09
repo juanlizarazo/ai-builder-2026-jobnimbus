@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { RoofSummary } from './solarApi';
+import { IRoofSummary } from './solarApi';
 
-interface VisionParsed {
+interface IVisionParsed {
   vertices: Array<[number, number]>;
   pitchEstimate: string;
   confidence: 'high' | 'medium' | 'low';
@@ -12,25 +12,24 @@ export async function visionFallback(
   lng: number,
   googleApiKey: string,
   anthropicApiKey: string
-): Promise<RoofSummary> {
-  // Build satellite tile URL
+): Promise<IRoofSummary> {
   const zoom = 20;
   const size = '640x640';
   const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=${zoom}&size=${size}&scale=2&maptype=satellite&key=${googleApiKey}`;
 
-  // Fetch the satellite image
   const imgRes = await fetch(mapUrl);
-  if (!imgRes.ok) throw new Error(`Static Maps error: ${imgRes.status}`);
+
+  if (!imgRes.ok) {
+    throw new Error(`Static Maps error: ${imgRes.status}`);
+  }
+
   const imgBuffer = await imgRes.arrayBuffer();
   const base64Image = Buffer.from(imgBuffer).toString('base64');
 
-  // Meters per pixel at this zoom level and latitude
   const metersPerPixel = (156543.03392 * Math.cos(lat * Math.PI / 180)) / Math.pow(2, zoom);
-  // For scale=2, actual image is 1280x1280 but represents 640x640 logical pixels
   const logicalPixels = 640;
   const groundWidthM = metersPerPixel * logicalPixels;
 
-  // Ask Claude vision to identify roof polygon
   const client = new Anthropic({ apiKey: anthropicApiKey });
   const response = await client.messages.create({
     model: 'claude-sonnet-4-6',
@@ -59,33 +58,39 @@ Respond with ONLY valid JSON in this exact format:
     }],
   });
 
-  let parsed: VisionParsed;
+  let parsed: IVisionParsed;
+
   try {
     const block = response.content[0];
-    if (block.type !== 'text') throw new Error('Unexpected response type from Claude');
+
+    if (block.type !== 'text') {
+      throw new Error('Unexpected response type from Claude');
+    }
+
     const text = block.text;
-    // Extract JSON from response
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) throw new Error('No JSON found in Claude response');
-    parsed = JSON.parse(jsonMatch[0]) as VisionParsed;
-  } catch (e) {
-    throw new Error(`Failed to parse Claude vision response: ${(e as Error).message}`);
+
+    if (!jsonMatch) {
+      throw new Error('No JSON found in Claude response');
+    }
+
+    parsed = JSON.parse(jsonMatch[0]) as IVisionParsed;
+  } catch (parseError) {
+    throw new Error(`Failed to parse Claude vision response: ${(parseError as Error).message}`);
   }
 
-  // Shoelace formula for polygon area in normalized coords
   const verts = parsed.vertices;
   let area = 0;
+
   for (let i = 0; i < verts.length; i++) {
     const j = (i + 1) % verts.length;
     area += verts[i][0] * verts[j][1];
     area -= verts[j][0] * verts[i][1];
   }
-  const normalizedArea = Math.abs(area) / 2;
 
-  // Convert to real area
+  const normalizedArea = Math.abs(area) / 2;
   const groundAreaM2 = normalizedArea * groundWidthM * groundWidthM;
 
-  // Apply pitch multiplier to get actual roof area
   const pitchN = parseFloat(parsed.pitchEstimate || '6:12');
   const pitchDeg = Math.atan(pitchN / 12) * 180 / Math.PI;
   const roofAreaM2 = groundAreaM2 / Math.cos(pitchDeg * Math.PI / 180);

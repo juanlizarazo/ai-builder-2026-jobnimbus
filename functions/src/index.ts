@@ -1,6 +1,7 @@
 import { onRequest } from 'firebase-functions/v2/https';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { defineSecret } from 'firebase-functions/params';
+import * as logger from 'firebase-functions/logger';
 import { geocode } from './geocode';
 import { getBuildingInsights, summarize } from './solarApi';
 import { estimateLinearFeet } from './lineItems';
@@ -17,10 +18,13 @@ export const measure = onRequest(
   { cors: true, secrets: [googleApiKey] },
   async (req, res) => {
     const start = Date.now();
+
     try {
       const address = (req.body?.address || req.query?.address) as string | undefined;
+
       if (!address) {
         res.status(400).json({ error: 'address required' });
+
         return;
       }
 
@@ -28,8 +32,10 @@ export const measure = onRequest(
       const aKey = process.env.ANTHROPIC_API_KEY as string;
 
       const geo = await geocode(address, gKey);
+
       if (!geo) {
         res.status(404).json({ error: 'address not found' });
+
         return;
       }
 
@@ -41,7 +47,7 @@ export const measure = onRequest(
       if (insights) {
         summary = summarize(insights);
       } else {
-        console.log('Solar API miss — using vision fallback for', address);
+        logger.info('Solar API miss — using vision fallback', { address });
         summary = await visionFallback(geo.lat, geo.lng, gKey, aKey);
         usedFallback = true;
       }
@@ -60,7 +66,7 @@ export const measure = onRequest(
         ...(usedFallback && { fallback: 'vision' }),
       });
     } catch (err) {
-      console.error(err);
+      logger.error('measure function error', { error: (err as Error).message });
       res.status(500).json({ error: (err as Error).message });
     }
   }
@@ -77,8 +83,10 @@ export const sendEstimate = onRequest(
         lineItems: Parameters<typeof sendEstimateEmail>[0]['lineItems'];
         estimate: Parameters<typeof sendEstimateEmail>[0]['estimate'];
       };
+
       if (!to || !address) {
         res.status(400).json({ error: 'to and address required' });
+
         return;
       }
 
@@ -86,7 +94,7 @@ export const sendEstimate = onRequest(
       const result = await sendEstimateEmail({ to, address, summary, lineItems, estimate, resendApiKey: rKey });
       res.json({ success: true, id: result.id });
     } catch (err) {
-      console.error(err);
+      logger.error('sendEstimate function error', { error: (err as Error).message });
       res.status(500).json({ error: (err as Error).message });
     }
   }

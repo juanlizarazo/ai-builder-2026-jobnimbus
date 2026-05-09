@@ -1,10 +1,10 @@
-export interface GeoResult {
+export interface IGeoResult {
   lat: number;
   lng: number;
   formattedAddress: string;
 }
 
-export async function geocode(address: string, apiKey: string): Promise<GeoResult | null> {
+export async function geocode(address: string, apiKey: string): Promise<IGeoResult | null> {
   const url = new URL('https://maps.googleapis.com/maps/api/geocode/json');
   url.searchParams.set('address', address);
   url.searchParams.set('key', apiKey);
@@ -22,7 +22,8 @@ export async function geocode(address: string, apiKey: string): Promise<GeoResul
     return null;
   }
 
-  const result = data.results[0];
-  const { lat, lng } = result.geometry.location;
-  return { lat, lng, formattedAddress: result.formatted_address };
+  const firstResult = data.results[0];
+  const { lat, lng } = firstResult.geometry.location;
+
+  return { lat, lng, formattedAddress: firstResult.formatted_address };
 }
