@@ -63,12 +63,35 @@ export async function sendEstimateEmail({
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Roof Estimate &mdash; ${address}</title>
   <style>
-    @media only screen and (max-width: 480px) {
+    @media only screen and (max-width: 620px) {
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .email-outer-td {
+        padding: 0 8px !important;
+      }
+      .header-td {
+        padding: 20px 20px 18px !important;
+      }
+      .header-h1 {
+        font-size: 17px !important;
+      }
       .stat-cell {
         display: block !important;
         width: 100% !important;
         border-right: none !important;
         border-bottom: 1px solid #F1F5F9 !important;
+        box-sizing: border-box !important;
+      }
+      .stat-value {
+        font-size: 22px !important;
+      }
+      .card-td {
+        padding: 14px 16px !important;
+      }
+      .card-header-td {
+        padding: 14px 16px !important;
       }
       .lf-cell {
         display: block !important;
@@ -77,11 +100,17 @@ export async function sendEstimateEmail({
         -webkit-box-sizing: border-box !important;
         box-sizing: border-box !important;
       }
+      .lf-td {
+        padding: 14px 16px !important;
+      }
       .line-item-hide {
         display: none !important;
       }
-      .nowrap-cell {
-        white-space: normal !important;
+      .segments-td {
+        padding: 14px 16px !important;
+      }
+      .footer-td {
+        padding: 18px 16px !important;
       }
     }
   </style>
@@ -89,18 +118,18 @@ export async function sendEstimateEmail({
 <body style="margin:0;padding:0;background:#EEF2F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#EEF2F7;padding:32px 0;">
     <tr>
-      <td align="center" style="padding:0 12px;">
-        <table cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
+      <td class="email-outer-td" align="center" style="padding:0 12px;">
+        <table class="email-container" width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;">
 
           <!-- HEADER -->
           <tr>
-            <td style="background:#394667;border-radius:16px 16px 0 0;padding:22px 32px 20px;">
+            <td class="header-td" style="background:#394667;border-radius:16px 16px 0 0;padding:22px 32px 20px;">
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
                   <td>
-                    <div style="">
+                    <div>
                       <p style="margin:0 0 4px;font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Roof Estimate</p>
-                      <h1 style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.35;">${address}</h1>
+                      <h1 class="header-h1" style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.35;">${address}</h1>
                     </div>
                   </td>
                 </tr>
@@ -117,19 +146,19 @@ export async function sendEstimateEmail({
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                 <tr>
                   <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div style="font-size:26px;font-weight:700;color:#394667;font-family:Georgia,serif;line-height:1;">${num(summary.totalAreaSqft)}</div>
+                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#394667;font-family:Georgia,serif;line-height:1;">${num(summary.totalAreaSqft)}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Sq Feet</div>
                   </td>
                   <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div style="font-size:26px;font-weight:700;color:#1E293B;font-family:Georgia,serif;line-height:1;">${summary.pitchRatio}</div>
+                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#1E293B;font-family:Georgia,serif;line-height:1;">${summary.pitchRatio}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Avg Pitch</div>
                   </td>
                   <td class="stat-cell" width="25%" style="padding:20px 12px;border-right:1px solid #F1F5F9;text-align:center;">
-                    <div style="font-size:26px;font-weight:700;color:#059669;font-family:Georgia,serif;line-height:1;">${fmt(estimate.total)}</div>
+                    <div class="stat-value" style="font-size:26px;font-weight:700;color:#059669;font-family:Georgia,serif;line-height:1;">${fmt(estimate.total)}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Est. Total</div>
                   </td>
                   <td class="stat-cell" width="25%" style="padding:20px 12px;text-align:center;">
-                    <div style="font-size:26px;font-weight:700;color:${confidenceColor};font-family:Georgia,serif;line-height:1;">${confidenceLabel}</div>
+                    <div class="stat-value" style="font-size:26px;font-weight:700;color:${confidenceColor};font-family:Georgia,serif;line-height:1;">${confidenceLabel}</div>
                     <div style="font-size:9px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.12em;margin-top:5px;font-weight:700;">Confidence</div>
                   </td>
                 </tr>
