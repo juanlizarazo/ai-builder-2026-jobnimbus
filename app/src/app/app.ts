@@ -3,6 +3,7 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ILinearFootageItem, IMeasureResponse } from './app.interfaces';
+import { JobnimbusNavbarComponent } from './demo/navbar/jobnimbus-navbar.component';
 
 declare const google: any;
 
@@ -11,7 +12,7 @@ const MAPBOX_TOKEN = 'pk.eyJ1IjoianVhbi1saXphcmF6byIsImEiOiJjbW95MGhseXcwaHRrNTZ
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, DecimalPipe],
+  imports: [CommonModule, FormsModule, DecimalPipe, JobnimbusNavbarComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -115,6 +116,7 @@ export class App {
     this._http.post('/api/email', {
       to: this.emailTo,
       address: response.address,
+      geo: response.geo,
       summary: response.summary,
       lineItems: response.lineItems,
       estimate: response.estimate,
