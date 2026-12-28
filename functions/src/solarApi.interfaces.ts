@@ -24,7 +24,6 @@ export interface IRoofSummary {
   pitchRatio: string;
   segments: IRoofSegment[];
   qualityUsed: string;
-  confidence?: string;
 }
 
 export interface ISolarSegmentStats {
@@ -41,6 +40,7 @@ export interface ISolarRoofSegment {
 }
 
 export interface ISolarInsights {
+  center: ILatLng;
   solarPotential: {
     roofSegmentStats: ISolarRoofSegment[];
   };

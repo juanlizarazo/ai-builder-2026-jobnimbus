@@ -1,44 +1,19 @@
 <div class="min-h-screen bg-[#F8FAFC]" style="font-family: 'Plus Jakarta Sans', sans-serif;">
 
-  <!-- JobNimbus app chrome (demo skin) -->
-  <app-jobnimbus-navbar />
-
   <!-- Header -->
-  <header class="bg-white border-b border-slate-100 sticky top-[52px] z-50 shadow-sm">
+  <header class="bg-white border-b border-slate-100 sticky top-0 z-50 shadow-sm">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-14">
       <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-md bg-[#2D6CDF] flex items-center justify-center flex-shrink-0">
+        <div class="w-7 h-7 rounded-md bg-[#1D4ED8] flex items-center justify-center flex-shrink-0">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           </svg>
         </div>
         <span class="font-semibold text-slate-800 text-[15px] tracking-tight">SkyQuote</span>
-        <span class="text-slate-300 text-sm font-light">|</span>
-        <span class="text-slate-400 text-[13px]">by JobNimbus</span>
       </div>
       @if (result()) {
         <div class="flex items-center gap-2">
-          <!-- Email CTA: icon-only on mobile, full button on sm+ -->
-          @if (!emailSent()) {
-            <button
-              (click)="openEmail()"
-              class="bg-[#2D6CDF] hover:bg-[#2558c4] active:bg-[#1e4aad] text-white font-semibold rounded-lg transition-all shadow-[0_2px_8px_rgba(45,108,223,0.30)] flex items-center gap-2 px-3 py-1.5 text-[13px]"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="flex-shrink-0">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-              <span class="hidden sm:inline">Email Estimate</span>
-            </button>
-          } @else {
-            <span class="flex items-center gap-1.5 text-emerald-600 text-[13px] font-semibold">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              <span class="hidden sm:inline">Sent!</span>
-            </span>
-          }
-          <button (click)="reset()" class="px-2.5 sm:px-4 py-1.5 rounded-lg border border-slate-200 text-[13px] text-slate-600 hover:border-[#2D6CDF] hover:text-[#2D6CDF] transition-colors font-medium bg-white flex items-center gap-1.5">
+          <button (click)="reset()" class="px-2.5 sm:px-4 py-1.5 rounded-lg border border-slate-200 text-[13px] text-slate-600 hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-colors font-medium bg-white flex items-center gap-1.5">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/>
             </svg>
@@ -54,21 +29,21 @@
   @if (!result()) {
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 dot-grid opacity-60"></div>
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#2D6CDF]/8 blur-[80px] rounded-full pointer-events-none"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#1D4ED8]/8 blur-[80px] rounded-full pointer-events-none"></div>
 
       <div class="relative max-w-3xl mx-auto px-6 pt-24 pb-28 text-center">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-[12px] font-semibold text-[#2D6CDF] tracking-wide uppercase mb-8 animate-slide-up">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#2D6CDF] animate-pulse"></span>
-          AI-Powered · Instant · Accurate
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-[12px] font-semibold text-[#1D4ED8] tracking-wide uppercase mb-8 animate-slide-up">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]"></span>
+          Hackathon build · Live demo
         </div>
 
         <h1 class="animate-slide-up" style="animation-delay:60ms; font-size: clamp(2.4rem, 5vw, 3.6rem); font-family: 'DM Serif Display', serif; line-height: 1.1; color: #0F172A; margin: 0 0 20px;">
           Roof measurements<br>
-          <em style="color: #2D6CDF; font-style: italic;">in seconds.</em>
+          <em style="color: #1D4ED8; font-style: italic;">in seconds.</em>
         </h1>
 
         <p class="text-slate-500 text-[17px] mb-10 max-w-xl mx-auto leading-relaxed animate-slide-up" style="animation-delay:120ms;">
-          EagleView takes days and costs $60. SkyQuote takes 3 seconds and costs nothing.
+          Type a US address. SkyQuote finds the roof from above, measures every slope and drafts a replacement estimate.
         </p>
 
         <div class="animate-slide-up" style="animation-delay:180ms;">
@@ -82,8 +57,9 @@
                 type="text"
                 [(ngModel)]="address"
                 (keydown.enter)="measure()"
-                placeholder="Enter a US residential address…"
-                class="flex-1 bg-transparent text-slate-800 placeholder:text-slate-400 text-[15px] py-3 outline-none"
+                placeholder="Enter a US street address"
+                aria-label="US street address"
+                class="flex-1 bg-transparent text-slate-800 placeholder:text-slate-500 text-[15px] py-3 outline-none"
                 [disabled]="loading()"
                 autocomplete="off"
               />
@@ -91,7 +67,7 @@
             <button
               (click)="measure()"
               [disabled]="loading() || !address.trim()"
-              class="bg-[#2D6CDF] hover:bg-[#2558c4] active:bg-[#1e4aad] disabled:opacity-40 disabled:cursor-not-allowed text-white text-[14px] font-semibold px-7 py-3.5 sm:py-3 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_2px_8px_rgba(45,108,223,0.35)]"
+              class="bg-[#1D4ED8] hover:bg-[#1E40AF] active:bg-[#1E3A8A] disabled:opacity-40 disabled:cursor-not-allowed text-white text-[14px] font-semibold px-7 py-3.5 sm:py-3 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap shadow-[0_2px_8px_rgba(29,78,216,0.35)]"
             >
               @if (!loading()) {
                 Measure Roof
@@ -106,31 +82,23 @@
           </div>
 
           @if (errorMessage()) {
-            <div class="mt-3 text-red-500 text-sm font-medium">{{ errorMessage() }}</div>
+            <div role="alert" class="mt-3 text-red-700 text-sm font-medium">{{ errorMessage() }}</div>
           }
 
-          <p class="mt-4 text-[12px] text-slate-400">
-            Try:
-            <span class="text-slate-500 font-medium cursor-pointer hover:text-[#2D6CDF] transition-colors" (click)="tryExample()">
-              21106 Kenswick Meadows Ct, Humble, TX 77338
-            </span>
-          </p>
-        </div>
-
-        <div class="mt-16 flex items-center justify-center gap-4 sm:gap-8 animate-slide-up" style="animation-delay:260ms;">
-          <div class="text-center">
-            <div class="font-serif-display text-2xl font-normal text-slate-800">&lt; 3s</div>
-            <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-0.5">response time</div>
-          </div>
-          <div class="w-px h-8 bg-slate-200"></div>
-          <div class="text-center">
-            <div class="font-serif-display text-2xl font-normal text-slate-800">±2%</div>
-            <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-0.5">typical accuracy</div>
-          </div>
-          <div class="w-px h-8 bg-slate-200"></div>
-          <div class="text-center">
-            <div class="font-serif-display text-2xl font-normal text-slate-800">US-wide</div>
-            <div class="text-[11px] text-slate-400 uppercase tracking-widest mt-0.5">coverage</div>
+          <div class="mt-5 text-[13px] text-slate-500">
+            <p class="mb-2">Or try a historic house museum:</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              @for (example of exampleRoofs; track example.address) {
+                <button
+                  type="button"
+                  (click)="tryExample(example.address)"
+                  [disabled]="loading()"
+                  class="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 font-medium hover:border-[#1D4ED8] hover:text-[#1D4ED8] disabled:opacity-50 transition-colors"
+                >
+                  {{ example.label }}
+                </button>
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -141,70 +109,49 @@
   @if (result()) {
     <div class="animate-scale-in">
 
-      <!-- Satellite Hero -->
-      <div class="relative w-full">
-        <div class="relative w-full overflow-hidden bg-slate-900" style="height: 380px;">
-          <img
-            [src]="getStaticMapUrl()"
-            alt="Satellite view of roof"
-            class="w-full h-full object-cover"
-            (error)="mapError = true"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent pointer-events-none"></div>
+      <!-- Satellite view and main numbers -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+        <h1 class="text-slate-900 font-semibold text-xl sm:text-2xl m-0">{{ result()!.address }}</h1>
+        <p class="text-slate-500 text-[14px] mt-1 mb-5">{{ result()!.summary.segments.length }} roof slopes found in {{ result()!.elapsed }} seconds</p>
 
-          @if (!mapError) {
-            <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
-              @for (segment of result()!.summary.segments; track segment.azimuthDeg) {
-                <div
-                  class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-white backdrop-blur-sm shadow-sm"
-                  [style.background]="getSegmentColor(segment.azimuthDeg) + 'CC'"
-                >
-                  {{ getDirection(segment.azimuthDeg) }} · {{ segment.areaSqft | number }} ft² · {{ segment.pitchDeg }}°
-                </div>
+        <div class="grid lg:grid-cols-5 gap-5 items-stretch">
+          @if (result()!.satelliteImage; as satelliteImage) {
+            <div class="lg:col-span-3 relative rounded-2xl overflow-hidden bg-slate-900 self-start">
+              <img [src]="satelliteImage.dataUrl" [alt]="'Satellite view of the roof at ' + result()!.address" class="block w-full h-auto" width="640" height="360" />
+              @for (marker of markers(); track marker.rank) {
+                <span
+                  class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-white text-white text-[11px] font-bold flex items-center justify-center"
+                  [style.left.%]="marker.xPercent"
+                  [style.top.%]="marker.yPercent"
+                  [style.background]="marker.color"
+                  aria-hidden="true"
+                >{{ marker.rank }}</span>
               }
             </div>
           }
-
-          <div class="absolute top-4 right-4 flex items-center gap-2">
-            <span class="px-3 py-1.5 rounded-full text-[11px] text-white/80 bg-slate-900/50 backdrop-blur-sm border border-white/10 font-medium">
-              ⚡ {{ result()!.elapsed }}s
-            </span>
-          </div>
-        </div>
-
-        <!-- Floating stats bar — outside overflow-hidden so it isn't clipped -->
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-10 w-full flex justify-center px-4">
-          <div class="grid grid-cols-2 sm:flex sm:items-stretch bg-white rounded-2xl shadow-[0_8px_32px_rgba(15,23,42,0.18)] border border-slate-100 overflow-hidden w-full sm:w-auto max-w-lg sm:max-w-none">
-            <div class="px-4 sm:px-8 py-4 sm:py-5 text-center border-r border-b sm:border-b-0 border-slate-100">
-              <div class="font-serif-display text-[1.7rem] sm:text-[2.2rem] leading-none text-[#2D6CDF]">{{ animatedSqft() | number }}</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Square Feet</div>
+          <dl class="lg:col-span-2 grid grid-cols-2 gap-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200 m-0">
+            <div class="bg-white p-5 flex flex-col justify-center">
+              <dt class="text-[13px] text-slate-500">Roof area</dt>
+              <dd class="font-serif-display text-3xl sm:text-4xl text-[#1D4ED8] m-0 mt-1">{{ animatedSqft() | number }} <span class="text-base">sq ft</span></dd>
             </div>
-            <div class="px-4 sm:px-8 py-4 sm:py-5 text-center sm:border-r border-b sm:border-b-0 border-slate-100">
-              <div class="font-serif-display text-[1.7rem] sm:text-[2.2rem] leading-none text-slate-800">{{ result()!.summary.pitchRatio }}</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Avg Pitch</div>
+            <div class="bg-white p-5 flex flex-col justify-center">
+              <dt class="text-[13px] text-slate-500">Estimated total</dt>
+              <dd class="font-serif-display text-3xl sm:text-4xl text-slate-900 m-0 mt-1">${{ animatedTotal() | number }}</dd>
             </div>
-            <div class="px-4 sm:px-8 py-4 sm:py-5 text-center border-r border-slate-100">
-              <div class="font-serif-display text-[1.7rem] sm:text-[2.2rem] leading-none text-emerald-600">${{ animatedTotal() | number }}</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Est. Total</div>
+            <div class="bg-white p-5 flex flex-col justify-center">
+              <dt class="text-[13px] text-slate-500">Average pitch</dt>
+              <dd class="font-serif-display text-3xl sm:text-4xl text-slate-900 m-0 mt-1">{{ result()!.summary.pitchRatio }}</dd>
             </div>
-            <div class="px-4 sm:px-8 py-4 sm:py-5 text-center">
-              <div class="font-serif-display text-[1.7rem] sm:text-[2.2rem] leading-none" [style.color]="getConfidenceColor()">{{ getConfidenceLabel() }}</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-widest mt-1.5 font-medium">Confidence</div>
+            <div class="bg-white p-5 flex flex-col justify-center">
+              <dt class="text-[13px] text-slate-500">Image quality</dt>
+              <dd class="font-serif-display text-3xl sm:text-4xl text-slate-900 m-0 mt-1">{{ getQualityLabel() }}</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
 
       <!-- Content below map -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-32 sm:pt-20 pb-12">
-
-        <div class="flex items-center gap-3 mb-8">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D6CDF" stroke-width="2" stroke-linecap="round" class="flex-shrink-0">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span class="text-slate-700 font-medium text-[15px]">{{ result()!.address }}</span>
-          <span class="text-slate-400 text-[12px]">· {{ result()!.summary.segments.length }} segments detected</span>
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-12">
 
         <div class="grid lg:grid-cols-5 gap-5">
 
@@ -221,7 +168,7 @@
             <div class="p-6">
               <table class="w-full text-[13px]">
                 <thead>
-                  <tr class="text-[11px] text-slate-400 uppercase tracking-widest border-b border-slate-100">
+                  <tr class="text-[12px] text-slate-500 border-b border-slate-100">
                     <th class="pb-3 text-left font-semibold">Item</th>
                     <th class="pb-3 text-right font-semibold">Qty</th>
                     <th class="pb-3 text-right font-semibold pr-2">Rate</th>
@@ -232,8 +179,8 @@
                   @for (line of result()!.estimate.lines; track line.label; let index = $index) {
                     <tr class="line-item-row border-b border-slate-50 last:border-0" [style.animation-delay]="(index * 55) + 'ms'">
                       <td class="py-3 text-slate-700 font-medium">{{ line.label }}</td>
-                      <td class="py-3 text-right text-slate-400">{{ line.qty.toFixed(1) }} <span class="text-slate-300">{{ line.unit }}</span></td>
-                      <td class="py-3 text-right text-slate-400 pr-2">${{ line.rate | number:'1.0-0' }}</td>
+                      <td class="py-3 text-right text-slate-500">{{ line.qty.toFixed(1) }} <span class="text-slate-500">{{ line.unit }}</span></td>
+                      <td class="py-3 text-right text-slate-500 pr-2">${{ line.rate | number:'1.0-0' }}</td>
                       <td class="py-3 text-right text-slate-800 font-semibold">${{ line.total | number }}</td>
                     </tr>
                   }
@@ -251,87 +198,21 @@
                 </div>
                 <div class="flex justify-between items-center pt-3 mt-1 border-t border-slate-200">
                   <span class="text-[15px] font-bold text-slate-900">Total Estimate</span>
-                  <span class="font-serif-display text-[1.8rem] leading-none text-[#2D6CDF]">${{ result()!.estimate.total | number }}</span>
+                  <span class="font-serif-display text-[1.8rem] leading-none text-[#1D4ED8]">${{ result()!.estimate.total | number }}</span>
                 </div>
               </div>
 
               <!-- Linear footage -->
               <div class="mt-5 pt-5 border-t border-slate-100">
-                <p class="text-[11px] text-slate-400 uppercase tracking-widest mb-3 font-semibold">Linear Footage (estimated)</p>
+                <p class="text-[12px] text-slate-500 mb-3 font-semibold">Linear Footage (estimated)</p>
                 <div class="grid grid-cols-4 gap-2">
                   @for (item of getLinearItems(); track item.label) {
                     <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
                       <div class="text-[15px] font-bold text-slate-700">{{ item.value }}</div>
-                      <div class="text-[10px] text-slate-400 mt-0.5 uppercase tracking-wide">{{ item.label }}</div>
+                      <div class="text-[12px] text-slate-500 mt-0.5">{{ item.label }}</div>
                     </div>
                   }
                 </div>
-              </div>
-
-              <!-- Email estimate -->
-              <div #emailSection class="mt-5 pt-5 border-t border-slate-100">
-                @if (emailSent()) {
-                  <div class="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-[14px] font-semibold">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                      <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    Estimate sent successfully!
-                  </div>
-                } @else if (!showEmailInput()) {
-                  <button
-                    (click)="showEmailInput.set(true)"
-                    class="w-full py-3 rounded-xl bg-[#2D6CDF] hover:bg-[#2558c4] active:bg-[#1e4aad] text-white text-[14px] font-semibold transition-all shadow-[0_2px_8px_rgba(45,108,223,0.3)] flex items-center justify-center gap-2"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                      <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                    Email This Estimate
-                  </button>
-                } @else {
-                  <div class="space-y-2.5">
-                    <div class="flex flex-col sm:flex-row gap-2">
-                      <div class="flex-1 flex items-center bg-slate-50 border border-slate-200 rounded-xl px-4 focus-within:border-[#2D6CDF] focus-within:ring-2 focus-within:ring-[#2D6CDF]/15 transition-all">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" class="flex-shrink-0 mr-2.5">
-                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                          <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        <input
-                          type="email"
-                          [(ngModel)]="emailTo"
-                          (keydown.enter)="sendEmail()"
-                          placeholder="contractor@example.com"
-                          class="flex-1 bg-transparent text-[14px] text-slate-800 placeholder:text-slate-400 py-3 outline-none"
-                        />
-                      </div>
-                      <div class="flex gap-2">
-                      <button
-                        (click)="sendEmail()"
-                        [disabled]="sendingEmail() || !emailTo.trim()"
-                        class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#2D6CDF] hover:bg-[#2558c4] disabled:opacity-40 text-white text-[13px] font-semibold transition-colors whitespace-nowrap flex items-center justify-center"
-                      >
-                        @if (sendingEmail()) {
-                          <svg class="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                          </svg>
-                        } @else {
-                          Send
-                        }
-                      </button>
-                      <button
-                        (click)="showEmailInput.set(false)"
-                        class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-[13px] transition-colors text-center"
-                      >
-                        Cancel
-                      </button>
-                      </div>
-                    </div>
-                    @if (emailError()) {
-                      <div class="text-red-500 text-[13px] font-medium px-1">{{ emailError() }}</div>
-                    }
-                  </div>
-                }
               </div>
             </div>
           </div>
@@ -339,22 +220,21 @@
           <!-- Segments table -->
           <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden self-start">
             <div class="px-6 py-4 border-b border-slate-50">
-              <h2 class="text-[14px] font-semibold text-slate-700 tracking-tight">Roof Segments</h2>
+              <h2 class="text-[14px] font-semibold text-slate-700 tracking-tight">Roof slopes, largest first</h2>
             </div>
-            <div>
-              @for (segment of result()!.summary.segments; track segment.azimuthDeg; let index = $index) {
+            <div class="max-h-[560px] overflow-y-auto" tabindex="0" role="region" aria-label="Roof slopes">
+              @for (segment of sortedSegments(); track $index; let index = $index) {
                 <div
                   class="flex items-center gap-4 px-6 py-3.5 border-b border-slate-50 last:border-0 hover:bg-slate-50/70 transition-colors"
-                  [style.animation]="'slideIn 0.3s ease-out ' + (index * 40) + 'ms both'"
                 >
-                  <div class="w-2 h-2 rounded-full flex-shrink-0" [style.background]="getSegmentColor(segment.azimuthDeg)"></div>
+                  <div class="w-6 h-6 rounded-full flex-shrink-0 text-white text-[11px] font-bold flex items-center justify-center" [style.background]="getSegmentColor(segment.azimuthDeg)">{{ index + 1 }}</div>
                   <div class="flex-1 min-w-0">
                     <div class="text-[13px] font-semibold text-slate-700">{{ getDirection(segment.azimuthDeg) }}-facing</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">{{ segment.pitchDeg }}° pitch</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">{{ segment.pitchDeg }}° pitch</div>
                   </div>
                   <div class="text-right">
                     <div class="text-[13px] font-bold text-slate-800">{{ segment.areaSqft | number }}</div>
-                    <div class="text-[11px] text-slate-400">ft²</div>
+                    <div class="text-[11px] text-slate-500">ft²</div>
                   </div>
                 </div>
               }
@@ -366,42 +246,33 @@
               </div>
               <div class="flex justify-between text-[12px] text-slate-500">
                 <span>Total roof area</span>
-                <span class="font-semibold text-[#2D6CDF]">{{ result()!.summary.totalAreaSqft | number }} ft²</span>
+                <span class="font-semibold text-[#1D4ED8]">{{ result()!.summary.totalAreaSqft | number }} ft²</span>
               </div>
             </div>
-            @if (result()!.fallback) {
-              <div class="px-6 py-3 bg-purple-50 border-t border-purple-100 flex items-center gap-2">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
-                </svg>
-                <span class="text-[12px] text-purple-700 font-medium">Measured via AI vision</span>
-              </div>
-            }
           </div>
         </div>
 
-        <p class="text-center text-[12px] text-slate-400 mt-10">
-          Measured in {{ result()!.elapsed }}s · vs EagleView 4–24h at $25–60
+        <p class="text-center text-[13px] text-slate-500 mt-10 max-w-2xl mx-auto">
+          Source: Includes solar data from Google. The estimate uses sample prices and is not a quote. Edge lengths are rough guesses from each slope's outline.
         </p>
       </div>
     </div>
   }
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white py-12 px-6">
-    <div class="max-w-7xl mx-auto flex flex-col items-center gap-3 text-center">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-[#2D6CDF] flex items-center justify-center flex-shrink-0">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          </svg>
-        </div>
-        <span class="text-slate-800 font-bold text-[20px] tracking-tight">SkyQuote by JobNimbus</span>
-      </div>
-      <p class="text-slate-500 text-[16px]">
-        AI Builder Day 2026 · Built by <span class="font-semibold text-slate-700">Juan Lizarazo</span>
+  <footer class="border-t border-slate-200 bg-white py-10 px-6">
+    <div class="max-w-3xl mx-auto text-center text-[14px] text-slate-600 space-y-2">
+      <p>
+        Built at an AI hackathon in May 2026, now part of
+        <a href="https://mindignitegroup.com/#labs" class="font-semibold text-[#1D4ED8] underline">Mindignite Group Labs</a>.
       </p>
-      <p class="text-slate-400 text-[14px]">Instant roof measurements and estimates — no fieldwork needed.</p>
+      <p>The address you type is sent to Google to find and measure the roof. We do not save it.</p>
+      <p>
+        <a href="https://mindignitegroup.com/privacy" class="underline">Privacy</a> ·
+        <a href="https://mindignitegroup.com/terms" class="underline">Terms</a> ·
+        <a href="https://policies.google.com/privacy" class="underline">Google Privacy Policy</a> ·
+        <a href="https://maps.google.com/help/terms_maps/" class="underline">Google Maps Terms</a>
+      </p>
     </div>
   </footer>
 

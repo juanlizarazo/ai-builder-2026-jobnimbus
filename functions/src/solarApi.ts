@@ -7,6 +7,7 @@ import {
   ISolarInsights,
 } from './solarApi.interfaces';
 import { QUALITIES } from './solarApi.constants';
+import { DemoLimitError } from './demoLimit.error';
 
 export { ILatLng, IBoundingBox, IRoofSegment, IRoofSummary };
 
@@ -34,9 +35,12 @@ export async function getBuildingInsights(
       return { ...data, _qualityUsed: quality };
     }
 
+    if (response.status === 429) {
+      throw new DemoLimitError();
+    }
+
     if (response.status !== 404) {
-      const body = await response.text();
-      throw new Error(`Solar API error ${response.status}: ${body}`);
+      throw new Error(`Solar API error ${response.status}`);
     }
   }
 

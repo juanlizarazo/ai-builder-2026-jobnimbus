@@ -1,12 +1,25 @@
+export interface ILatLng {
+  latitude: number;
+  longitude: number;
+}
+
+export interface ISatelliteImage {
+  dataUrl: string;
+  center: ILatLng;
+  zoom: number;
+  width: number;
+  height: number;
+}
+
 export interface ISegment {
   areaSqft: number;
   groundSqft: number;
   pitchDeg: number;
   azimuthDeg: number;
-  center: { latitude: number; longitude: number };
+  center: ILatLng;
   boundingBox: {
-    sw: { latitude: number; longitude: number };
-    ne: { latitude: number; longitude: number };
+    sw: ILatLng;
+    ne: ILatLng;
   };
 }
 
@@ -53,8 +66,8 @@ export interface IMeasureResponse {
   summary: ISummary;
   lineItems: ILineItems;
   estimate: IEstimate;
+  satelliteImage: ISatelliteImage | null;
   elapsed: string;
-  fallback?: string;
 }
 
 export interface ILinearFootageItem {
