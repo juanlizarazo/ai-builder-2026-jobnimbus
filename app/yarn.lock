@@ -279,14 +279,6 @@
     "@standard-schema/spec" "^1.0.0"
     tslib "^2.3.0"
 
-"@angular/google-maps@^21.2.10":
-  version "21.2.10"
-  resolved "https://registry.yarnpkg.com/@angular/google-maps/-/google-maps-21.2.10.tgz#e9eefcc7011f77e585f7d25cb1758549f95caaa1"
-  integrity sha512-l5BjDCXscS4llolo2P6pZDwmIHz6zZq0r3CX9lgoWap4MBeZuc1Ne8CNJLQfK/vDmmEusblLjcy5w0WAQNebeg==
-  dependencies:
-    "@types/google.maps" "^3.54.10"
-    tslib "^2.3.0"
-
 "@angular/platform-browser@^21.2.0":
   version "21.2.12"
   resolved "https://registry.yarnpkg.com/@angular/platform-browser/-/platform-browser-21.2.12.tgz#48916f74037aec8a4975242dc42f85e915a91cba"
@@ -1813,11 +1805,6 @@
   version "1.0.9"
   resolved "https://registry.yarnpkg.com/@types/estree/-/estree-1.0.9.tgz#cf3f0e876d7bee15a93ab925b82bf570a3904a24"
   integrity sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==
-
-"@types/google.maps@^3.54.10":
-  version "3.64.0"
-  resolved "https://registry.yarnpkg.com/@types/google.maps/-/google.maps-3.64.0.tgz#2d0d6eaa457e3840eaf3c6b09c1243a5d91d3e8a"
-  integrity sha512-dN0H6tB4lgLQLovcbPXFYYOEV41TpyyJghzb5jrzjB96FZmjeOghevVdC+BMGd6YqyCqXaggyEtqRXLRjzCBZA==
 
 "@vitejs/plugin-basic-ssl@2.1.4":
   version "2.1.4"
