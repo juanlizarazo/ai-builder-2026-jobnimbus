@@ -20,6 +20,8 @@ Address
 
 The Solar API returns the area of each roof slope with the pitch already counted, so the total is the real roof surface and not the ground footprint.
 
+Surfaces steeper than 60 degrees are left out, because they are usually walls. A steep mansard roof can come out too small for the same reason.
+
 The estimate uses sample prices from `functions/src/estimate.constants.ts`. It is not a quote. Edge lengths are guesses from each slope's bounding box.
 
 ## Accuracy

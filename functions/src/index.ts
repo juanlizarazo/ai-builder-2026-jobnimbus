@@ -3,7 +3,7 @@ import { setGlobalOptions } from 'firebase-functions/v2';
 import { defineSecret } from 'firebase-functions/params';
 import * as logger from 'firebase-functions/logger';
 import { geocode } from './geocode';
-import { getBuildingInsights, summarize } from './solarApi';
+import { getBuildingInsights, getRoofSegments, summarize } from './solarApi';
 import { getSatelliteImage } from './satelliteImage';
 import { estimateLinearFeet } from './lineItems';
 import { buildEstimate } from './estimate';
@@ -45,7 +45,7 @@ export const measure = onRequest(
 
       const insights = await getBuildingInsights(geo.lat, geo.lng, apiKey);
 
-      if (!insights?.solarPotential?.roofSegmentStats?.length) {
+      if (!insights || !getRoofSegments(insights).length) {
         response.status(404).json({ error: 'Google has no roof data for that address yet. Try another one.' });
 
         return;
@@ -54,7 +54,7 @@ export const measure = onRequest(
       const summary = summarize(insights);
       const lineItems = estimateLinearFeet(summary.segments);
       const estimate = buildEstimate(summary, lineItems);
-      const satelliteImage = await getSatelliteImage(insights.center, apiKey);
+      const satelliteImage = await getSatelliteImage(insights.boundingBox, apiKey);
       const elapsed = ((Date.now() - start) / 1000).toFixed(1);
 
       response.set('Cache-Control', 'no-store');

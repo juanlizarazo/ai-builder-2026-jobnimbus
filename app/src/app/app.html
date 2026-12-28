@@ -120,7 +120,7 @@
               <img [src]="satelliteImage.dataUrl" [alt]="'Satellite view of the roof at ' + result()!.address" class="block w-full h-auto" width="640" height="360" />
               @for (marker of markers(); track marker.rank) {
                 <span
-                  class="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-white text-white text-[11px] font-bold flex items-center justify-center"
+                  class="absolute -translate-x-1/2 -translate-y-1/2 w-[18px] h-[18px] sm:w-6 sm:h-6 rounded-full border sm:border-2 border-white text-white text-[10px] sm:text-[11px] font-bold flex items-center justify-center"
                   [style.left.%]="marker.xPercent"
                   [style.top.%]="marker.yPercent"
                   [style.background]="marker.color"
@@ -253,7 +253,7 @@
         </div>
 
         <p class="text-center text-[13px] text-slate-500 mt-10 max-w-2xl mx-auto">
-          Source: Includes solar data from Google. The estimate uses sample prices and is not a quote. Edge lengths are rough guesses from each slope's outline.
+          Source: Includes solar data from Google. The estimate uses sample prices and is not a quote. Surfaces steeper than 60° are left out, because they are usually walls. Edge lengths are rough guesses from each slope's outline.
         </p>
       </div>
     </div>

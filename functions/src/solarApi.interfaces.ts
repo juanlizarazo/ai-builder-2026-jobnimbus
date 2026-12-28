@@ -41,6 +41,7 @@ export interface ISolarRoofSegment {
 
 export interface ISolarInsights {
   center: ILatLng;
+  boundingBox: IBoundingBox;
   solarPotential: {
     roofSegmentStats: ISolarRoofSegment[];
   };

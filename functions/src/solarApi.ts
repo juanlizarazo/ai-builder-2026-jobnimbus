@@ -6,7 +6,7 @@ import {
   ISolarRoofSegment,
   ISolarInsights,
 } from './solarApi.interfaces';
-import { QUALITIES } from './solarApi.constants';
+import { MAX_ROOF_PITCH_DEGREES, QUALITIES } from './solarApi.constants';
 import { DemoLimitError } from './demoLimit.error';
 
 export { ILatLng, IBoundingBox, IRoofSegment, IRoofSummary };
@@ -47,8 +47,14 @@ export async function getBuildingInsights(
   return null;
 }
 
+export function getRoofSegments(insights: ISolarInsights): ISolarRoofSegment[] {
+  const segments = insights.solarPotential?.roofSegmentStats ?? [];
+
+  return segments.filter(segment => segment.pitchDegrees <= MAX_ROOF_PITCH_DEGREES);
+}
+
 export function summarize(insights: ISolarInsights): IRoofSummary {
-  const segments = insights.solarPotential.roofSegmentStats;
+  const segments = getRoofSegments(insights);
   const totalAreaM2 = segments.reduce((sum: number, segment: ISolarRoofSegment) => sum + segment.stats.areaMeters2, 0);
   const totalGroundM2 = segments.reduce((sum: number, segment: ISolarRoofSegment) => sum + segment.stats.groundAreaMeters2, 0);
   const totalAreaSqft = totalAreaM2 * 10.7639;
